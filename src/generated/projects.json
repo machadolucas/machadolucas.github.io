@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-27T09:35:38.728Z",
-  "count": 9,
+  "generatedAt": "2026-07-27T12:24:40.065Z",
+  "count": 11,
   "projects": [
     {
       "slug": "diagnosys",
@@ -127,6 +127,34 @@
       "fileName": "Sampolio.md",
       "contentHtml": "<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/sampolio\" title=\"Click to access Sampolio code\">Sampolio</a> is a self-hosted personal-finance planner I built because I&#39;d outgrown my budgeting spreadsheets. I wanted to project years ahead, model loans and investments, and ask &quot;what if?&quot; without either fighting a wall of formulas or handing my entire financial life to a cloud service. So I wrote my own — and it runs on my own server, where the data never leaves.</p>\n<p>It tracks the boring-but-important basics across multiple accounts and currencies: recurring income and expenses, salaries with tax handling, and custom expense categories. On top of that sit the things spreadsheets are bad at — investment accounts with growth modelling, amortised loans with variable interest rates, and a shared mortgage tracker that handles co-ownership, Euribor rates and equity splits for a jointly-owned home. There are trip and project budgets with grants and per-diems, multi-year cash-flow and net-worth projections, and a scenario mode for playing with &quot;what if I changed jobs / took this loan / moved&quot; without saving anything.</p>\n<p>Because numbers are easier to feel than to read, it leans on visualisations: <strong>Sankey</strong> diagrams for where income flows, <strong>waterfall</strong> charts for how a balance moves through the month, <strong>treemaps</strong> for expense proportions, and net-worth trends over time.</p>\n<p>Under the hood it&#39;s <strong>Next.js 16</strong> with the App Router and Server Actions only — there is no REST API, every operation is a server action — in strict TypeScript, with NextAuth for login, PrimeReact and Tailwind for the UI, and ECharts/Chart.js for the charts. Storage is deliberately simple and private: each record is an individually <strong>AES-256-GCM-encrypted</strong> JSON file on disk (PBKDF2-derived keys, per-file salts), passwords are bcrypt-hashed, and there&#39;s brute-force lockout, rate limiting and the usual security headers. No external database, nothing phoned home. (It happens to share its stack — Next.js 16, TypeScript, Tailwind v4 — with this very website.)</p>\n<p>Running it is the usual clone, <code>pnpm install</code>, set a couple of secrets, and <code>pnpm dev</code> — or the included deploy script and Dockerfile for a real server. The first account to sign up becomes the admin. It&#39;s built to be driven from the keyboard, with a <code>Cmd+K</code> command palette and shortcuts for the things I do constantly: log income, log an expense, run the monthly reconcile.</p>\n<p>It&#39;s open source (MIT) here: <strong><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/sampolio\">github.com/machadolucas/sampolio</a></strong>.</p>\n",
       "sourceFile": "09-sampolio.md"
+    },
+    {
+      "slug": "matchflix",
+      "title": "Matchflix",
+      "summary": "A couples' movie-matching PWA for a self-hosted Plex library — swipe together, match in real time, skip the nightly argument over what to watch.",
+      "date": null,
+      "tags": [
+        "Web",
+        "PWA",
+        "Self-hosted"
+      ],
+      "fileName": "Matchflix.md",
+      "contentHtml": "<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/matchflix\" title=\"Click to access Matchflix code\">Matchflix</a> is a couples&#39; movie-matching PWA for a self-hosted <strong>Plex</strong> library. Everyone opens it on their own phone and swipes through a shared deck of what&#39;s actually in the Plex library; the moment everyone active likes the same movie, it&#39;s a match, celebrated in real time on both devices within about a second. No streaming, no accounts, no push notifications — just picking what to watch tonight without the argument.</p>\n<p>It&#39;s a single <strong>Next.js 16</strong> process — no separate worker, no queue. SQLite (via better-sqlite3, raw-SQL migrations) holds everything, and an in-process Plex reconcile loop runs every 5 minutes, backed by a webhook that triggers an immediate sync so newly added movies show up within seconds. Real-time delivery is <strong>Server-Sent Events with replay</strong>: iOS freezes backgrounded PWAs, so the stream supports Last-Event-ID replay, meaning a phone that fell asleep mid-swipe catches up on everything it missed and never misses a match. The Plex token itself never reaches the client — posters are proxied server-side with a disk cache.</p>\n<p>On top of the core swipe-and-match loop there&#39;s a decent amount of texture: shared filters (unwatched-only, genre exclusions) that apply to everyone&#39;s deck instantly, a history where you can change your mind and flip a pass into a like — which can itself trigger a match — and a full match lifecycle from active, to a watched trophy list, to dismissed or removed. The whole thing is wrapped in a dark-only &quot;Cinema Edition&quot; liquid-glass design, with a physical swipe-card deck and ambient accent colours pulled from each poster.</p>\n<p>It installs to the home screen like a native app and runs on my own server as a launchd service behind a reverse proxy. Code&#39;s here: <strong><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/matchflix\">github.com/machadolucas/matchflix</a></strong>.</p>\n",
+      "sourceFile": "10-matchflix.md"
+    },
+    {
+      "slug": "tapo-browser",
+      "title": "Tapo Camera Manager",
+      "summary": "A local web app for browsing live streams and downloading microSD recordings from TP-Link Tapo cameras, with no cloud in the loop.",
+      "date": null,
+      "tags": [
+        "Python",
+        "Cameras",
+        "Self-hosted"
+      ],
+      "fileName": "Tapo Camera Manager.md",
+      "contentHtml": "<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/tapo-browser\" title=\"Click to access Tapo Camera Manager code\">Tapo Camera Manager</a> is a small local web app for managing TP-Link Tapo cameras: add multiple cameras, watch their live streams in the browser, and browse and download the recordings sitting on each camera&#39;s microSD card as normal <code>.mp4</code> files — all without the Tapo cloud app. It runs entirely on your own machine, reachable only from localhost (<code>http://127.0.0.1:8077</code>); nothing is sent to the cloud.</p>\n<p>Under the hood it&#39;s a <strong>FastAPI</strong> backend with a plain HTML/JS frontend. <strong>pytapo</strong> talks to the cameras for control, recordings and downloads, <strong>go2rtc</strong> bridges each camera&#39;s stream into a browser-playable WebRTC/HLS feed (I&#39;ve verified live view at full 2K on a Tapo C520WS), <strong>ffmpeg</strong> converts downloads into <code>.mp4</code>, and the camera list and download history live in SQLite. Bootstrapping is effectively zero-config: install <code>uv</code> once, then run <code>./run.sh</code> (or <code>run.bat</code> on Windows), and it downloads Python, the dependencies, and the ffmpeg and go2rtc binaries into a local <code>bin/</code> folder on first launch before opening the browser. Internet is only needed that first time.</p>\n<p>Below the live view sits a comprehensive, capability-gated controls panel — night vision, HDR, flip, LED, speaker/mic volume, motion/person/vehicle/pet detections, pan-tilt on PTZ models, privacy mode, siren, reboot — showing only the controls your specific camera actually supports, each with a tooltip explaining what it does.</p>\n<p>It was inspired by JurajNyiri&#39;s <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/JurajNyiri/HomeAssistant-Tapo-Control\">HomeAssistant-Tapo-Control</a> and built on the same pytapo library. Code&#39;s here: <strong><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/tapo-browser\">github.com/machadolucas/tapo-browser</a></strong>.</p>\n",
+      "sourceFile": "11-tapo-browser.md"
     }
   ]
 }
