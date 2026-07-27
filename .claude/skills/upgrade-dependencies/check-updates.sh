@@ -29,7 +29,7 @@ note "Guarded pins (re-verify each run — see SKILL.md):"
 note "  • eslint / eslint-config-next / bundled eslint-plugin-* → held at 9.x (config-next caps plugins at ^9)."
 note "  • typescript → check the typescript-eslint peer before any TS major."
 note "  • @types/react / @types/react-dom → bump the package.json 'overrides' value too; track React 19."
-note "  • @types/node → track the build Node major (CI = Node 22)."
+note "  • @types/node → track the build Node major (CI = Node 24)."
 note "  • marked major → re-verify the custom link renderer in scripts/generate-projects.cjs."
 echo
 
