@@ -48,13 +48,39 @@ Projects and home-automation entries are **Markdown** in `content/projects/` and
 `src/generated/homeAutomation.json`. This runs automatically via the **`predev` / `prebuild`**
 hooks.
 
-- **Never hand-edit `src/generated/*.json`** — it is overwritten on every dev/build.
-- To add/edit a project: add a Markdown file in `content/…`, then run `pnpm dev`/`pnpm build`.
-  Required frontmatter: `title`. Optional: `summary`, `slug` (defaults to filename), `date`
-  (ISO, used for sorting), `tags`. Images go under `public/` (e.g. `public/projects/x.jpg`).
+- **To author or edit an entry, use the `/create-post` skill**
+  (`.claude/skills/create-post/`). The two collections have **different** frontmatter and
+  filename conventions; the skill carries them, the failure modes, and the verification steps,
+  plus a read-only `validate-content.sh` that catches what `pnpm build` cannot.
+- **Never hand-edit `src/generated/*.json`** — overwritten on every dev/build. They *are*
+  committed, and `generatedAt` is a fresh timestamp each run, so expect both files in your diff
+  after any build even when no content changed.
+- Adding an entry touches **exactly one file**: the new `.md`. No index, nav list, icon map or
+  route needs editing — `generateStaticParams` derives routes from the manifest.
+- Frontmatter: `title` is **required** (missing → the build throws, naming the file). Optional:
+  `summary` (also the `<meta name="description">` of the responsive detail page — **no
+  fallback**), `slug` (defaults to the filename minus `.md`, then lower-cased with
+  non-`[a-z0-9-_]` replaced by `-`), `date`, `tags` (must be a YAML **list** — a scalar is
+  silently dropped), `fileName` (display-only: the Win95 detail modal shows
+  `C:\Desktop\<Collection>\<fileName>`). A `links:` key is **inert** — the generator never reads
+  it and nothing in `src/` consumes it; don't add one.
+- Conventions differ per collection: `content/projects/` uses zero-padded `NN-` filename
+  prefixes for ordering, sets `slug` explicitly, and carries **no `date`**;
+  `content/home-automation/` uses a descriptive filename (which becomes the slug) and always
+  sets `date` + a pretty `fileName`.
+- Sorting is **not uniform**: `ExplorerWindow.tsx` sorts by `date` descending (dated first, then
+  undated alphabetically by title), while the responsive index pages render in generator
+  (filename) order. Keep a collection either all-dated or all-undated.
+- Discovery is **top-level only** and the `.md` filter is **case-sensitive** — a file in a
+  subdirectory or named `.MD` is silently ignored. Duplicate slugs silently shadow (the first
+  wins). There is **no per-file error isolation**: one bad file fails the whole generator.
+- Images go under `public/` (e.g. `public/projects/x.jpg`), referenced root-absolute
+  (`/projects/x.jpg`). Nothing validates the path at build time — a typo is a green build and a
+  runtime 404. `.browser-markdown`/`.modern-markdown` cap images at `max-width: 100%`.
 - Other site copy (bio, professional history, contact) is **hand-authored** in `src/data/*.ts`.
-- `marked` is configured to add `target="_blank" rel="noreferrer noopener"` to links; if you
-  bump `marked` across a major, re-verify that custom renderer in the script.
+- `marked` adds `target="_blank" rel="noreferrer noopener"` to **markdown-syntax** links only
+  (raw `<a>` HTML bypasses it); if you bump `marked` across a major, re-verify that custom
+  renderer in the script.
 
 ## Linting
 

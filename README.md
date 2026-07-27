@@ -67,6 +67,7 @@ src/
   generated/                 AUTO-GENERATED JSON — do not edit by hand
   hooks/  icons/  types/
 public/                      Static assets (images, CNAME)
+.claude/skills/              Claude Code skills (/create-post, /upgrade-dependencies)
 .github/workflows/pages.yml  Build & deploy to GitHub Pages
 ```
 
@@ -74,28 +75,71 @@ public/                      Static assets (images, CNAME)
 
 Projects and home-automation entries are **Markdown files** in `content/`. They are compiled
 to `src/generated/*.json` by `scripts/generate-projects.cjs`, which the `predev`/`prebuild`
-hooks run automatically — so just add a file and run `pnpm dev`.
+hooks run automatically — so just add a file and run `pnpm dev`. Adding an entry touches
+**exactly one file**; routes, the Explorer folder and the listing pages all derive from the
+manifest.
+
+Only `title` is required. `summary` is optional but worth always writing — it is both the card
+blurb and the `<meta name="description">` of the detail page, with no fallback. `slug` defaults
+to the filename minus `.md` (lower-cased, with anything outside `[a-z0-9-_]` replaced by `-`)
+and **is the public URL**. `tags` must be a YAML **list** — a scalar is silently dropped.
+`fileName` is Windows-95 chrome: the detail modal shows `C:\Desktop\<Collection>\<fileName>`.
+
+The two collections follow **different** conventions.
+
+**A project** — `content/projects/NN-shortname.md`. The zero-padded prefix sets the order, so
+projects carry no `date`:
 
 ```markdown
 ---
 title: "Diagnosys"                # required
-summary: "One-line description."  # optional
-slug: "diagnosys"                 # optional (defaults to the filename)
-date: 2023-05-01                  # optional (ISO date; used for sorting)
-tags:                             # optional
+summary: "One-line description."  # also the page's meta description
+slug: "diagnosys"                 # set explicitly, so the NN- prefix stays out of the URL
+tags:
   - Healthcare
   - Web
 ---
 
-Markdown body. Links automatically get target="_blank" rel="noreferrer noopener".
+Markdown body, opening straight into prose. Links written as [text](url) automatically get
+target="_blank" rel="noreferrer noopener" — raw <a> HTML does not.
 
-![Alt text](/projects/diagnosys.jpg)
+![Diagnosys](/projects/diagnosys.jpg)
 ```
 
-Images referenced from Markdown live under `public/` (e.g. `public/projects/diagnosys.jpg`).
+**A home-automation entry** — `content/home-automation/descriptive-name.md`. The filename is the
+slug; these are long-form and always dated:
+
+```markdown
+---
+title: "Water Meter OCR"
+summary: "One-line description."
+date: 2025-11-02
+tags:
+  - ESP32
+  - OCR
+fileName: "Water Meter OCR.md"    # shown in the Windows 95 Location bar
+---
+
+# **Bold H1 opening**
+
+Long-form body with headings and fenced code blocks. Raw HTML passes through, so
+<img width="520"> works for sizing an image.
+```
+
+Images referenced from Markdown live under `public/` (e.g. `public/projects/diagnosys.jpg`) and
+are referenced root-absolute. Nothing validates the path at build time, so a typo is a green
+build and a runtime 404.
+
+`date` is rendered on cards and detail pages, and the Windows 95 Explorer sorts by it (newest
+first, undated last) — but the responsive index pages keep filename order. So keep a collection
+either all-dated or all-undated, or the two surfaces will disagree.
+
+A `links:` array appears in the git history of some project files but is **not supported** — the
+generator ignores it and nothing renders it. Put links in the body.
 
 > **Do not edit `src/generated/*.json` directly** — it is overwritten on every dev/build.
 > Other site copy (bio, experience, contact) is hand-authored in `src/data/*.ts`.
+> Adding or editing an entry has a dedicated workflow: run the **`/create-post`** skill.
 
 ## Deployment
 
@@ -108,4 +152,7 @@ and publishes `out/` to GitHub Pages. The workflow adds `.nojekyll` and copies
 - Because of `output: 'export'`, there is **no server runtime** — no API routes, no SSR, no
   middleware. `next/image` runs with `images.unoptimized`. Keep everything build-time-static.
 - See [`CLAUDE.md`](CLAUDE.md) for repository conventions and gotchas.
+- Adding or editing a Markdown content entry has a dedicated workflow: run the
+  **`/create-post`** skill. It also ships a read-only `validate-content.sh` that checks
+  frontmatter, duplicate slugs and missing images — things `pnpm build` does not catch.
 - Dependency upgrades have a dedicated workflow: run the **`/upgrade-dependencies`** skill.
