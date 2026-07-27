@@ -6,9 +6,6 @@ tags:
   - Finance
   - Web
   - Self-hosted
-links:
-  - label: "Source code"
-    href: "https://github.com/machadolucas/sampolio"
 ---
 
 [Sampolio](https://github.com/machadolucas/sampolio "Click to access Sampolio code") is a self-hosted personal-finance planner I built because I'd outgrown my budgeting spreadsheets. I wanted to project years ahead, model loans and investments, and ask "what if?" without either fighting a wall of formulas or handing my entire financial life to a cloud service. So I wrote my own — and it runs on my own server, where the data never leaves.

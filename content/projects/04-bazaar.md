@@ -6,9 +6,6 @@ tags:
   - Education
   - Open Source
   - Business
-links:
-  - label: "Project overview"
-    href: "https://github.com/educloudalliance"
 ---
 
 [Bazaar](https://github.com/educloudalliance "Click to access Bazaar") was part of the Pilviväylä project, ran by the Finnish Ministry of Education and Culture. Pilviväylä aimed to build a trusted and easy-to-use service that helps schools acquire cloud-computing solutions to support their educational efforts. Core values in Pilviväylä were:

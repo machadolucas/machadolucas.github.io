@@ -1,6 +1,6 @@
 ---
 title: "Water Meter OCR"
-summary: "Some scripts I have created for managing my home network"
+summary: "Reading a mechanical water meter with an ESP32-S3 camera and Mac-side OCR, publishing total m³ and live L/min to Home Assistant over MQTT."
 date: 2025-11-02
 tags:
   - ESP32

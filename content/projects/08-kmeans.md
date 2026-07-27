@@ -6,9 +6,6 @@ tags:
   - JavaScript
   - Data Science
   - Fun
-links:
-  - label: "Play online"
-    href: "http://machadolucas.github.io/kmeans"
 ---
 
 [K-means simulator](http://machadolucas.github.io/kmeans "Click to access K-means code") is a simulator of the K-means algorithm. It provides a visualisation of clustering behaviour in a bi-dimensional problem.

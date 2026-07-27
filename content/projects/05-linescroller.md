@@ -6,9 +6,6 @@ tags:
   - JavaScript
   - Game
   - Fun
-links:
-  - label: "Play online"
-    href: "http://machadolucas.github.io/linescroller"
 ---
 
 [Line Scroller](http://machadolucas.github.io/linescroller "Click to access Line Scroller") is a little JavaScript game based on creating and deleting paragraphs—built in just a few hours to explore the concept.
