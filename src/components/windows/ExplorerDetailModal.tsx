@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import type { ComponentType, CSSProperties, ReactNode, MouseEvent as ReactMouseEvent } from "react";
 import { Frame, Modal, TitleBar } from "@react95/core";
 import { FileText, Shdocvw257 } from "@react95/icons";
@@ -85,11 +86,16 @@ const ExplorerDetailModal = ({
     const locationDisplay = `C:\\Desktop\\${collectionLabel}\\${item.fileName}`;
     const responsiveHref = responsiveBasePath ? `${responsiveBasePath}/${item.slug}` : null;
 
+    // Stable element: Modal re-registers itself (remove + add) whenever its `icon`
+    // prop changes identity, and @react95's TaskBar handles the removal with a
+    // focus() call inside a setState updater — an update-during-render in dev.
+    const titleBarIcon = useMemo(() => <IconComponent variant="16x16_4" />, [IconComponent]);
+
     return (
         <ModalComponent
             id={`explorer-${item.slug}`}
             title={item.title}
-            icon={<IconComponent variant="16x16_4" />}
+            icon={titleBarIcon}
             hasWindowButton
             style={{
                 left: 180,

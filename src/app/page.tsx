@@ -53,6 +53,12 @@ type DesktopModalProps = {
 const windowOffsets = [0, 40, 80, 120];
 const VIEWPORT_MARGIN = 16;
 
+// Stable element: Modal's registration effect depends on `icon`, so a fresh JSX
+// element per render makes every open window re-register (remove + add) on each
+// re-render — @react95's TaskBar reacts to that removal with a focus() call inside
+// a setState updater, which React flags as an update during render.
+const shutdownModalIcon = <Computer4 variant="16x16_4" />;
+
 type TitleBarButtonHandlers = {
   onMouseDown?: (event: ReactMouseEvent<HTMLButtonElement>) => void;
   onMouseUp?: (event: ReactMouseEvent<HTMLButtonElement>) => void;
@@ -443,6 +449,19 @@ export default function Home() {
     [openApp, handleProjectsOpen, handleHomeAutomationOpen]
   );
 
+  // One stable icon element per window, for the same reason as shutdownModalIcon.
+  const windowIcons = useMemo(() => {
+    const icons: Record<string, ReactNode> = {};
+
+    for (const app of apps) {
+      icons[app.id] = (
+        <app.icon variant={app.iconVariants.small ?? app.iconVariants.large} />
+      );
+    }
+
+    return icons;
+  }, [apps]);
+
   const closeApp = useCallback((id: string) => {
     setOpenApps((prev) => {
       if (!prev[id]) {
@@ -653,7 +672,7 @@ export default function Home() {
         <ModalComponent
           id="shutdown-confirm"
           title="Shut Down..."
-          icon={<Computer4 variant="16x16_4" />}
+          icon={shutdownModalIcon}
           hasWindowButton
           style={{
             left: 360,
@@ -718,7 +737,7 @@ export default function Home() {
             key={app.id}
             id={app.id}
             title={app.title}
-            icon={<app.icon variant={app.iconVariants.small ?? app.iconVariants.large} />}
+            icon={windowIcons[app.id]}
             hasWindowButton
             style={getModalStyle(app, index)}
             className="flex flex-col"

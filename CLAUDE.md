@@ -94,6 +94,15 @@ circular structure to JSON" on this toolchain.
 during render or mutate a ref inside a `setState` updater (updaters run during render), and
 derive state during render instead of syncing it from an effect.
 
+**`@react95/core` Modal gotcha:** `Modal`'s registration effect depends on its `icon` prop,
+so an inline `icon={<X />}` makes every open window re-register (`remove` + `add`) on each
+re-render — always pass **identity-stable** icon elements (see `windowIcons` in
+`src/app/page.tsx`). Upstream (≤ 9.8.3, unfixed) TaskBar's `removeModal` calls `focus()`
+inside its `setModalWindows` updater (`esm/TaskBar/TaskBar.mjs`), so closing the *focused*
+window while another stays open still logs React's dev-only "Cannot update a component while
+rendering a different component" error. That one is the library's to fix — don't chase it in
+`src/`.
+
 ## Dependency upgrades
 
 Use the **`/upgrade-dependencies`** skill (`.claude/skills/upgrade-dependencies/`). ESLint is
