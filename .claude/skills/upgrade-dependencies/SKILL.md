@@ -43,9 +43,8 @@ each gate from live evidence every run, and **lift the pin the moment its gate c
 
 | Package(s) | Held at | Gate — check each run; upgrade when it clears |
 |---|---|---|
-| `eslint`, `eslint-config-next`, bundled `eslint-plugin-*` | **9.x** | Does the target `eslint-config-next` and the plugins it bundles declare an `eslint` peer that allows the new major? eslint-config-next 16 bundles `eslint-plugin-react` etc. capped at `eslint ^9` (tracking vercel/next.js#91702). |
-| `typescript` | **6.0.x** — the next published major is **7.x** (there is no 6.1) | TypeScript went 6.0.x → 7.0.x with no 6.1 release, so the gate is no longer "wait for 6.1": it is **"wait for a `typescript-eslint` whose `typescript` peer admits 7.x"**. As of the last check `typescript-eslint@8.65.0` still declares `>=4.8.4 <6.1.0`, which excludes 7.x. Verify with `npm view typescript-eslint@latest peerDependencies.typescript`. **Coordinate:** `eslint-config-next` may resolve an older `typescript-eslint` (e.g. 8.46.2, peer `<6.0.0`) that makes `pnpm peers check` complain under TS 6 — run `pnpm update typescript-eslint` so the resolved version (≥8.61, peer `<6.1.0`) admits TS 6 and peers check is clean. |
-| `@react95/core`, `@react95/icons` | **core 9.7.1 / icons 2.4.1** | Higher `core` versions break the **Turbopack** build with a malformed inline-SVG data-URI in its vanilla-extract CSS. **Exact cause** (re-confirmed against core 9.8.3): `esm/List/List.css.ts.vanilla.css` emits `background-image: url('data:image/svg+xml,…%3csvg%20width='10'%20height='18'…')` — the SVG's own attribute quotes are **unescaped single quotes inside a single-quoted `url()`**, so the string terminates early and Turbopack's CSS parser fails on the bare `10` (`Unexpected token Number`). Upstream must `%27`-escape them or switch the outer quote. The icons half of the gate **has** cleared (2.5.0 was a broken 1 MB publish; 2.5.3 is a full 15 MB one), but the pair moves together via core's `@react95/icons` range, so both stay pinned. Re-check each run with an actual `pnpm build`; lift only on a green build. |
+| `eslint`, `eslint-config-next`, bundled `eslint-plugin-*` | **9.x** | Does the target `eslint-config-next` and the plugins it bundles declare an `eslint` peer that allows the new major? eslint-config-next 16 bundles plugins capped at `eslint ^9` (tracking vercel/next.js#91702). As of 2026-09-11 the config's own peer is already `eslint >=9.0.0` and `eslint-plugin-react-hooks@7.1.1` / `typescript-eslint@8.70.0` admit `^10` — the two remaining blockers are **`eslint-plugin-react@7.37.5` (`^9.7`)** and **`eslint-plugin-jsx-a11y@6.10.2` (`^9`)**. Check those two first. |
+| `typescript` | **6.0.x** — the next published major is **7.x** (there is no 6.1) | TypeScript went 6.0.x → 7.0.x with no 6.1 release, so the gate is no longer "wait for 6.1": it is **"wait for a `typescript-eslint` whose `typescript` peer admits 7.x"**. As of the last check (2026-09-11) `typescript-eslint@8.70.0` still declares `>=4.8.4 <6.1.0`, which excludes 7.x. Verify with `npm view typescript-eslint@latest peerDependencies.typescript`. **Coordinate:** `eslint-config-next` may resolve an older `typescript-eslint` (e.g. 8.46.2, peer `<6.0.0`) that makes `pnpm peers check` complain under TS 6 — run `pnpm update typescript-eslint` so the resolved version (≥8.61, peer `<6.1.0`) admits TS 6 and peers check is clean. |
 | `@types/react`, `@types/react-dom` | coordinated, not pinned | Fully upgradeable, but they sit behind `overrides` in `package.json`. When they move: bump the **`overrides` value too** (not just the devDependency) and keep it tracking the React major (`react`/`react-dom` are React 19 → `@types/react` 19.x). |
 | `@types/node` | major **24** | Tracks the **build** Node major. CI builds on Node 24 — the Active LTS (`.github/workflows/pages.yml` → `setup-node` `node-version: 24`). Patch/minor within 24 is fine; bump the major **only together with** the CI `setup-node` version (e.g. when Node 26 becomes LTS). (There is no deployed Node runtime — the site is static HTML — so this just keeps types aligned with the build environment.) |
 
@@ -81,7 +80,15 @@ generated `src/generated/*.json` entry** to confirm links still render with
 - `next`, `react`/`react-dom`, `tailwindcss` (+ `@tailwindcss/postcss`,
   `@tailwindcss/container-queries`) — all upgradeable. Treat **majors** as deliberate,
   manually-verified steps (Next 16→17, Tailwind 4→5, a React major can change behavior or
-  styling); patch/minor are routine. (`@react95/*` is now a guarded pin — see the table above.)
+  styling); patch/minor are routine.
+- `@react95/core` / `@react95/icons` — **no longer pinned.** Core ≤ 9.8.3 broke the Turbopack
+  build with a malformed inline-SVG data-URI (`esm/List/List.css.ts.vanilla.css` wrapped a
+  payload containing unescaped `'` in a single-quoted `url()`). Fixed upstream in **core
+  9.8.4**, which switched that declaration's outer quote to double; verified green on
+  core 9.8.4 / icons 2.5.3 (2026-09-11). The pair still moves **together** — core's
+  `@react95/icons` dependency range drags icons along. It drives the whole Win95 desktop, so
+  after a bump check the rendered UI, not just the build: desktop icons, an Explorer window,
+  the taskbar, the **Start menu** (the `List` component that used to break) and a detail modal.
 
 ## Workflow — two stages
 
