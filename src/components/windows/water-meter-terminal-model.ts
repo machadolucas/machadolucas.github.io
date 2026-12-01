@@ -36,7 +36,7 @@ type Reference = {
 const referenceAtStart: Reference = {
     accepted: { litres: initialLitres, seconds: 0 },
     candidate: null,
-    message: "Last recorded total",
+    message: "No pipeline decision yet.",
 };
 
 function rateAllowance(litresPerMinute: number, elapsedSeconds: number) {
@@ -80,6 +80,7 @@ export type TerminalState = {
     frameIndex: number;
     operatorLitres: number;
     reference: Reference;
+    lastDecisionAt: number | null;
     log: LogEntry[];
 };
 export type TerminalAction = "connect" | "disconnect" | "accept" | "retry" | "hold" | "receive" | "reset";
@@ -91,6 +92,7 @@ export function initialTerminal(): TerminalState {
         frameIndex: -1,
         operatorLitres: initialLitres,
         reference: referenceAtStart,
+        lastDecisionAt: null,
         log: [{ channel: "Port", text: "Ready. Connect to replay the sample capture." }],
     };
 }
@@ -105,18 +107,26 @@ function receive(state: TerminalState): TerminalState {
     if (!frame) {
         return append({ ...state, connected: false, held: false, frameIndex }, {
             channel: "Port",
-            text: "Playback complete. Replay to try different decisions.",
+            text: `Playback complete. Operator ${totalText(state.operatorLitres)} m³ · Reference ${totalText(state.reference.accepted.litres)} m³.`,
         });
     }
 
-    const reference = referenceCapture(state.reference, frame);
     const reading = frame.ocrLitres === null ? "diagnostic view" : `OCR ${totalText(frame.ocrLitres)} m³`;
-    return append({ ...state, held: false, frameIndex, reference }, {
+    return append({ ...state, held: false, frameIndex }, {
         channel: "RX",
         text: `${timestamp(frame.seconds)} · ${reading}`,
+    });
+}
+
+function judge(state: TerminalState, frame: MeterFrame, operatorMessage: string) {
+    const reference = referenceCapture(state.reference, frame);
+    const time = timestamp(frame.seconds);
+    return append({ ...state, reference, lastDecisionAt: frame.seconds }, {
+        channel: "Operator",
+        text: `${time} · ${operatorMessage}`,
     }, {
         channel: "Pipeline",
-        text: reference.message,
+        text: `${time} · ${reference.message}`,
     });
 }
 
@@ -139,16 +149,13 @@ export function terminalReducer(state: TerminalState, action: TerminalAction): T
     switch (action) {
         case "accept":
             if (frame.ocrLitres === null) {
-                return append(state, { channel: "Operator", text: "Accept skipped. The diagnostic frame has no total." });
+                return append(state, { channel: "Operator", text: `${timestamp(frame.seconds)} · Accept skipped. The diagnostic frame has no total.` });
             }
-            return receive(append({ ...state, operatorLitres: frame.ocrLitres }, {
-                channel: "Operator",
-                text: `Accepted ${totalText(frame.ocrLitres)} m³.`,
-            }));
+            return receive(judge({ ...state, operatorLitres: frame.ocrLitres }, frame, `Accepted ${totalText(frame.ocrLitres)} m³.`));
         case "retry":
-            return receive(append(state, { channel: "Operator", text: "Retried the capture. Total unchanged." }));
+            return receive(judge(state, frame, "Retried the capture. Total unchanged."));
         case "hold":
-            return append({ ...state, held: true }, { channel: "Operator", text: "Held the current total and paused the replay." });
+            return judge({ ...state, held: true }, frame, "Held the current total and paused the replay.");
         default:
             return state;
     }

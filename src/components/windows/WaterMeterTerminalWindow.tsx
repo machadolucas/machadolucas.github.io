@@ -142,7 +142,14 @@ export default function WaterMeterTerminalWindow() {
                                 : `Operator is ${Math.abs(difference)} L ${difference > 0 ? "above" : "below"} the reference.`}
                         </p>
                     </div>
-                    <p className={styles.reference}>{state.reference.message}</p>
+                    <p className={styles.reference}>
+                        {state.lastDecisionAt !== null && (
+                            <>
+                                <strong>Last pipeline decision · {timestamp(state.lastDecisionAt)}</strong><br />
+                            </>
+                        )}
+                        {state.reference.message}
+                    </p>
                 </section>
             </div>
 
