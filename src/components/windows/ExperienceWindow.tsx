@@ -31,7 +31,7 @@ const ExperienceWindow = () => (
                 href="/responsive/professional?print=1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border border-[#808080] bg-[#c0c0c0] px-3 py-1 text-sm font-semibold shadow-[inset_1px_1px_white,inset_-1px_-1px_#404040] active:shadow-[inset_1px_1px_#404040]"
+                className="win-button"
             >
                 Print Résumé
             </a>

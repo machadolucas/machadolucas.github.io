@@ -5,6 +5,8 @@ import "@react95/core/themes/win95.css";
 import "./desktop.css";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Checkbox } from "@react95/core/Checkbox";
+import { RadioButton } from "@react95/core/RadioButton";
 import { FileText } from "@react95/icons/FileText";
 import { Shdocvw257 } from "@react95/icons/Shdocvw257";
 import DesktopIcon from "@/components/desktop/DesktopIcon";
@@ -181,25 +183,21 @@ export default function Home() {
           <div className="settings-panel">
             <fieldset>
               <legend>Desktop sounds</legend>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={preferences.sound}
-                  onChange={(e) => preferences.save("sound", e.target.checked)}
-                />{" "}
+              <Checkbox
+                checked={preferences.sound}
+                onChange={(e) => preferences.save("sound", e.currentTarget.checked)}
+              >
                 Play system sounds
-              </label>
+              </Checkbox>
             </fieldset>
             <fieldset>
               <legend>Screen saver</legend>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={preferences.saver}
-                  onChange={(e) => preferences.save("saver", e.target.checked)}
-                />{" "}
+              <Checkbox
+                checked={preferences.saver}
+                onChange={(e) => preferences.save("saver", e.currentTarget.checked)}
+              >
                 Starfield after 5 minutes idle
-              </label>
+              </Checkbox>
               <p>Paused while a window is open.</p>
               <button className="win-button" onClick={() => setStandby(true)}>
                 Preview
@@ -230,15 +228,15 @@ export default function Home() {
             <fieldset>
               <legend>What do you want the computer to do?</legend>
               {["shutdown", "standby"].map((value) => (
-                <label key={value}>
-                  <input
-                    name="power"
-                    type="radio"
-                    checked={shutdownOption === value}
-                    onChange={() => setShutdownOption(value)}
-                  />{" "}
+                <RadioButton
+                  key={value}
+                  name="power"
+                  value={value}
+                  checked={shutdownOption === value}
+                  onChange={() => setShutdownOption(value)}
+                >
                   {value === "shutdown" ? "Shut down" : "Stand by"}
-                </label>
+                </RadioButton>
               ))}
             </fieldset>
             <div className="dialog-actions">

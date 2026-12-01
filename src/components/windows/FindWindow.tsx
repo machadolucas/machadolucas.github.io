@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Button } from "@react95/core/Button";
+import { Input } from "@react95/core/Input";
 import { projects } from "@/data/projects";
 import { homeAutomation } from "@/data/homeAutomation";
 import { publicationsByYear } from "@/data/professional";
@@ -44,6 +46,12 @@ export default function FindWindow({
   onOpen: (article: Article) => void;
 }) {
   const [query, setQuery] = useState("");
+  const field = useRef<HTMLInputElement>(null);
+  const resultList = useRef<HTMLDivElement>(null);
+  function clearSearch() {
+    setQuery("");
+    field.current?.focus();
+  }
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = terms.length
     ? results.filter((row) =>
@@ -57,36 +65,56 @@ export default function FindWindow({
     : [];
   return (
     <div className="find-window">
-      <label htmlFor="find-query">
+      <label htmlFor="find-query" accessKey="n">
         <u>N</u>amed or containing text
       </label>
-      <input
-        id="find-query"
-        type="search"
-        className="win-input"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        onKeyDown={(event) => {
-          if (event.key === "Enter")
-            event.currentTarget.parentElement
-              ?.querySelector<HTMLElement>(".find-results :is(a,button)")
-              ?.click();
+      <form
+        className="find-query-row"
+        onSubmit={(event) => {
+          event.preventDefault();
+          resultList.current?.querySelector<HTMLElement>("a,button")?.click();
         }}
-      />
-      <div className="find-results">
+      >
+        <Input
+          ref={field}
+          id="find-query"
+          type="text"
+          role="searchbox"
+          enterKeyHint="search"
+          value={query}
+          onChange={(event) => setQuery(event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") clearSearch();
+          }}
+        />
+        <Button type="button" disabled={!query} onClick={clearSearch}>
+          Clear
+        </Button>
+      </form>
+      <div className="find-results" ref={resultList}>
         <ul>
-          {matches.map((row) => (
-            <li key={row.folder + row.name}>
-              {row.article ? (
-                <button onClick={() => row.article && onOpen(row.article)}>
-                  {row.name}
-                </button>
-              ) : (
-                <a href={row.href}>{row.name}</a>
-              )}
-              <small>{row.folder}</small>
-            </li>
-          ))}
+          {matches.map((row) => {
+            const columns = (
+              <>
+                <span>{row.name}</span>
+                <small>{row.folder}</small>
+              </>
+            );
+            const article = row.article;
+            return (
+              <li key={row.folder + row.name}>
+                {article ? (
+                  <button aria-label={row.name} onClick={() => onOpen(article)}>
+                    {columns}
+                  </button>
+                ) : (
+                  <a aria-label={row.name} href={row.href}>
+                    {columns}
+                  </a>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
       <p role="status">

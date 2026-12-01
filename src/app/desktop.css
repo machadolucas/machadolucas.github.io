@@ -486,8 +486,7 @@
   max-width: 100%;
   height: auto;
 }
-.browser-markdown a,
-.find-results :is(a, button) {
+.browser-markdown a {
   color: navy;
   text-decoration: underline;
 }
@@ -520,8 +519,9 @@
 .settings-panel p {
   margin: 6px 0;
 }
-.settings-panel input {
-  appearance: auto;
+.settings-panel input + span {
+  /* Let clicks on the themed glyph reach the underlying form control. */
+  pointer-events: none;
 }
 .dialog-actions {
   display: flex;
@@ -536,21 +536,26 @@
   padding: 8px;
   font-size: 13px;
 }
-.win-input {
-  background: white;
-  border: 2px inset #ddd;
-  padding: 3px 4px;
+.find-query-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
 }
-.find-results li {
+.find-results :is(a, button) {
   display: flex;
+  width: 100%;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
   padding: 4px;
   border-bottom: 1px solid #eee;
-}
-.find-results button {
+  color: inherit;
+  text-decoration: none;
   text-align: left;
+}
+.find-results :is(a, button):is(:focus-visible, :active) {
+  background: navy;
+  color: white;
 }
 .find-results small {
   flex: none;

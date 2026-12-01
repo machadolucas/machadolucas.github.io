@@ -8,7 +8,7 @@ description: >
   @types/node tracking the build Node major, and the Marked renderer), proposes the upgrade set as a plan you approve,
   then applies incrementally and verifies with a frozen install, lint, content validation
   and static export, rolling back
-  anything that breaks. Never commits, pushes, or deploys.
+  anything that breaks. Follows the repository publishing instructions in AGENTS.md.
 disable-model-invocation: true
 user-invocable: true
 ---
@@ -27,9 +27,8 @@ This is a **single repository** (no workspace, no monorepo): one `package.json`,
 
 ## Non-negotiable rules
 
-- **NEVER commit, push, amend, reset, or revert, and NEVER deploy.** You modify the working
-  tree and verify; the user commits. **Pushing to `master` triggers the live GitHub Pages
-  deploy** (`.github/workflows/pages.yml`) — that is the user's call, not yours.
+- Publish verified upgrades according to [AGENTS.md](../../../AGENTS.md). Use the batch
+  checkpoints below to recover from failed upgrades without rewriting Git history.
 - **Never touch `.github/workflows/`** as part of a dependency bump.
 - Stop and ask if anything is ambiguous rather than forcing an upgrade.
 
@@ -137,7 +136,7 @@ renderer API before moving to a new major, since its calling convention may chan
    `marked` bump. Avoid committing build-only timestamp changes to the content manifests.
 8. **On a hard failure**: restore the failed batch’s backups, re-run the frozen install,
    confirm the build passes again, and mark the item ❌ reverted.
-9. **Report** (template below) and stop. Do not commit. List follow-ups.
+9. Follow the repository publishing instructions and report the checks and any follow-ups.
 
 ## Report template
 
@@ -159,7 +158,7 @@ Verification: frozen install, lint, content validation and static build
 ### Follow-ups
 - <e.g. Next major, Tailwind major, @types/node bump tied to CI Node>
 
-Nothing was committed or pushed. Working tree left with the applied upgrades for your review.
+Publication: <commit, Pages result and live check, or reason the changes are local>
 ```
 
 ## Reference: facts this skill relies on

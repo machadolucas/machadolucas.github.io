@@ -41,8 +41,8 @@ const AboutWindow = ({ onOpenProfessional, onOpenProjects, onOpenContact }: Abou
                         ))}
                         <div className="pt-4 flex flex-wrap gap-2">
                             {aboutProfile.primaryLinks.map((link) => (
-                                <Link key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                                    <Button className="cursor-pointer">{link.label}</Button>
+                                <Link key={link.href} href={link.href} target="_blank" rel="noreferrer" className="win-button">
+                                    {link.label}
                                 </Link>
                             ))}
                         </div>

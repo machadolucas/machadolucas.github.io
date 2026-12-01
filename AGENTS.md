@@ -44,5 +44,7 @@ The [dependency upgrade workflow](.claude/skills/upgrade-dependencies/SKILL.md) 
 compatibility checks and verification. pnpm policy and build-script permissions live in
 `pnpm-workspace.yaml`. Keep the lint stack on its native flat config.
 
-A push to `master` can publish the site. The same Pages workflow also supports a manual run.
-Commit, push, or deploy only when the user has authorized the action.
+For changes Lucas requests in this repository, he authorizes committing the requested
+changes and pushing them to `master` once all tests pass, unless he asks for a local-only
+handoff. A push triggers GitHub Pages. Verify the workflow for that commit and check the
+changed behavior on the live site. The workflow also supports a manual run.
