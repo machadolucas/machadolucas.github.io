@@ -9,15 +9,15 @@ tags:
 fileName: "UniFi Scripts.md"
 ---
 
-# **UNAS Pro and UDM Pro fan controller**
+## **UNAS Pro and UDM Pro fan controller**
 
 Find the updated gist [**here**](https://gist.github.com/machadolucas/c616f46568a4932d4eabfb941fa5c3ea)
 
-## **SSH**
+### **SSH**
 `ssh root@<ip>`
 
-## **Install fancontrol if its not already done**
-### **UniFI OS version >= 4.2.9**
+### **Install fancontrol if its not already done**
+#### **UniFI OS version >= 4.2.9**
 From version 4.2.9, `fancontrol` was removed from `apt`, so we need to manually download and install the script. `fancontrol` itself is just a long bash script.
 ```bash
 # 1.  Fetch the script
@@ -45,10 +45,10 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
-### **UniFI OS version < 4.2.9**
+#### **UniFI OS version < 4.2.9**
 `apt list fancontrol 2> /dev/null | grep "installed" && echo "fancontrol already installed" || (echo "Installing fancontrol" && apt install fancontrol -y)`
 
-## **Save fancontrol configurations to `/etc/fancontrol`**
+### **Save fancontrol configurations to `/etc/fancontrol`**
 Create the file if it does not exist. Tweak as needed. These configs for me keep the console at about 50C or lower, and drives below 40C.
 Documentation: http://man.he.net/man8/fancontrol
 ```
@@ -67,17 +67,17 @@ MAXPWM=hwmon0/pwm2=255 hwmon0/pwm1=255
 
 ```
 
-## **Start service**
-### **UniFI OS version >= 4.2.9**
+### **Start service**
+#### **UniFI OS version >= 4.2.9**
 ```bash
 systemctl daemon-reload
 systemctl enable --now fancontrol
 ```
 
-### **UniFI OS version < 4.2.9**
+#### **UniFI OS version < 4.2.9**
 `service fancontrol start`
 
-## **Monitor**
+### **Monitor**
 To watch live data about fan speeds, pwd setting and temperatures like this:
 <img width="472" alt="image" src="https://gist.github.com/user-attachments/assets/b4f1293c-56a6-47fb-9f14-9da48db8fb6d" />
 
@@ -87,7 +87,7 @@ watch -n1 "sensors && \
            xargs -I{} printf '   PWM: {}\n'"
 ```
 
-## **Bonus for UDM Pro:**
+### **Bonus for UDM Pro:**
 
 Perform the same process, but use this instead for `/etc/fancontrol`:
 ```

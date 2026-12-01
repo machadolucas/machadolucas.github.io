@@ -1,6 +1,6 @@
 ---
 title: "Water Meter OCR"
-summary: "Reading a mechanical water meter with an ESP32-S3 camera and Mac-side OCR, publishing total m³ and live L/min to Home Assistant over MQTT."
+summary: "Reading mechanical and digital water meters with an ESP32-S3 camera and Mac-side OCR, then publishing the readings to Home Assistant over MQTT."
 date: 2025-11-02
 tags:
   - ESP32
@@ -9,7 +9,7 @@ tags:
 fileName: "Water Meter OCR.md"
 ---
 
-# **Reading a Mechanical Water Meter with an ESP32 + Mac**
+## Reading the meter with an ESP32 and a Mac
 
 <p align="center">
   <img src="https://github.com/machadolucas/watermeter_ocr/raw/main/overlay_example.jpg" alt="Water meter overlay example" width="520">
@@ -19,6 +19,12 @@ I built a small system that reads a traditional water meter (five odometer digit
 
 Why offload to the Mac? It’s faster and more reliable for OCR, while keeping the ESP32 simple.
 
-The original project which runs image recognition directly on the ESP32 device takes a few minutes for each image capture, while by using a Mac I can perform recognition every 10-seconds interval or faster without noticiable load (as even the NPU is used with Apple Vision). This allows me for almost instant water flow detection.
+With Apple Vision on the Mac I can read a new frame about every ten seconds in my setup. Keeping image capture on the ESP32 and moving OCR to the Mac made the flow readings much more responsive.
 
-The project includes an installer, reference-image alignment, guards against negative flow or big jumps, and a clean overlay to help tweak ROIs. It’s open source here: **[github.com/machadolucas/watermeter_ocr](https://github.com/machadolucas/watermeter_ocr)**.
+### Reading a digital display
+
+*Updated 1 December 2026*
+
+The newer pipeline reads total consumption and instantaneous flow directly from a digital meter's LCD. The display cycles through diagnostic screens, so the service can retry within a capture cycle until the numeric view appears. It accepts plausible forward changes immediately and requires more evidence for questionable readings so one OCR mistake cannot push the running total permanently ahead. It also reports stale data when it stops getting reliable readings. If glare makes the flow line hard to read, it can calculate flow from changes in the total.
+
+[Source code and setup](https://github.com/machadolucas/watermeter_ocr) · [LCD rotation and reading safeguards](https://github.com/machadolucas/watermeter_ocr/commit/f647cc7e4e086ff8063d6e6822f15052e786a07e)

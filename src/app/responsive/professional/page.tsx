@@ -7,9 +7,13 @@ import {
     formatDuration,
     honors,
     languages,
+    openSourceContributions,
     publicationsByYear,
 } from "@/data/professional";
+import { contactMethods } from "@/data/contact";
 import ResponsiveIndexLink from "../ResponsiveIndexLink";
+import PrintResumeButton from "./PrintResumeButton";
+import styles from "./professional-print.module.css";
 
 export const metadata: Metadata = {
     title: "Professional Journey – Lucas Machado",
@@ -36,12 +40,24 @@ const formatDurationLabel = (startDate?: string, duration?: string) => {
 
 export default function ProfessionalResponsivePage() {
     return (
-        <>
-            <ResponsiveIndexLink />
-            <div className="space-y-16">
+        <div className={styles.resume}>
+            <div className={`${styles.screenOnly} flex items-start justify-between gap-4`}>
+                <ResponsiveIndexLink />
+                <PrintResumeButton />
+            </div>
+            <header className={styles.printHeader}>
+                <h1>Lucas Machado</h1>
+                <p>Software engineering, AI and research</p>
+                <p>
+                    {contactMethods.slice(0, 3).map((method) => (
+                        <a key={method.label} href={method.href}>{method.value}</a>
+                    ))}
+                </p>
+            </header>
+            <div className={`${styles.sections} space-y-16`}>
                 <section className="space-y-4">
                     <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Experience</p>
-                    <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Professional journey</h1>
+                    <h1 className={`${styles.screenOnly} text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl`}>Professional journey</h1>
                     <div className="grid gap-6 md:grid-cols-2">
                         {experiences.map((experience) => {
                             const durationLabel = formatDurationLabel(experience.startDate, experience.duration);
@@ -51,7 +67,7 @@ export default function ProfessionalResponsivePage() {
                                     <header className="flex flex-col gap-3 border-b border-slate-200 pb-4">
                                         <div className="flex items-center gap-3">
                                             {experience.logo ? (
-                                                <div className="flex h-16 w-22 items-center justify-center rounded-2xl bg-slate-100 p-2 ring-1 ring-slate-200">
+                                                <div className={`${styles.screenOnly} flex h-16 w-22 items-center justify-center rounded-2xl bg-slate-100 p-2 ring-1 ring-slate-200`}>
                                                     <Image
                                                         src={experience.logo.src}
                                                         alt={experience.logo.alt}
@@ -71,7 +87,7 @@ export default function ProfessionalResponsivePage() {
                                             </div>
                                         </div>
                                     </header>
-                                    <div className="mt-4 space-y-3">
+                                    <div className={`${styles.roles} mt-4 space-y-3`}>
                                         {experience.roles.map((role) => (
                                             <div key={`${experience.company}-${role.title}-${role.period}`} className="rounded-2xl bg-slate-50 p-4">
                                                 <p className="text-sm font-semibold text-slate-900">{role.title}</p>
@@ -95,6 +111,32 @@ export default function ProfessionalResponsivePage() {
                 </section>
 
                 <section className="space-y-6">
+                    <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Selected open-source contributions</h2>
+                    <div className="grid gap-6 md:grid-cols-2">
+                        {openSourceContributions.map((contribution) => (
+                            <article key={contribution.project} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                                <h3 className="text-xl font-semibold text-slate-900">{contribution.project}</h3>
+                                <p className="mt-2 text-sm font-semibold text-slate-900">{contribution.title}</p>
+                                <p className="mt-2 text-sm leading-relaxed text-slate-700">{contribution.description}</p>
+                                <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-slate-600">
+                                    {contribution.links.map((link) => (
+                                        <a
+                                            key={link.href}
+                                            href={link.href}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="underline-offset-4 hover:underline"
+                                        >
+                                            {link.label}
+                                        </a>
+                                    ))}
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="space-y-6">
                     <div>
                         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Education</p>
                         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">Academic foundations</h2>
@@ -105,7 +147,7 @@ export default function ProfessionalResponsivePage() {
                                 <header className="flex flex-col gap-3 border-b border-slate-200 pb-4">
                                     <div className="flex items-center gap-3">
                                         {entry.logo ? (
-                                            <div className="flex h-16 w-22 items-center justify-center rounded-2xl bg-slate-100 p-2 ring-1 ring-slate-200">
+                                            <div className={`${styles.screenOnly} flex h-16 w-22 items-center justify-center rounded-2xl bg-slate-100 p-2 ring-1 ring-slate-200`}>
                                                 <Image
                                                     src={entry.logo.src}
                                                     alt={entry.logo.alt}
@@ -125,7 +167,7 @@ export default function ProfessionalResponsivePage() {
                                 {entry.details?.map((detail, index) => (
                                     <p
                                         key={`${entry.institution}-${entry.years}-${index}`}
-                                        className="mt-3 text-sm leading-relaxed text-slate-700"
+                                        className={`${styles.screenOnly} mt-3 text-sm leading-relaxed text-slate-700`}
                                         dangerouslySetInnerHTML={{ __html: detail }}
                                     />
                                 ))}
@@ -149,10 +191,10 @@ export default function ProfessionalResponsivePage() {
                                         <p className="text-sm text-slate-600">{publication.subtitle}</p>
                                     ) : null}
                                 </header>
-                                <p className="mt-3 text-xs text-slate-500">{publication.citation}</p>
-                                <p className="mt-3 text-sm leading-relaxed text-slate-700">{publication.abstract}</p>
+                                <p className={`${styles.screenOnly} mt-3 text-xs text-slate-500`}>{publication.citation}</p>
+                                <p className={`${styles.screenOnly} mt-3 text-sm leading-relaxed text-slate-700`}>{publication.abstract}</p>
                                 {publication.keywords?.length ? (
-                                    <ul className="mt-4 flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                                    <ul className={`${styles.screenOnly} mt-4 flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500`}>
                                         {publication.keywords.map((keyword) => (
                                             <li
                                                 key={`${publication.title}-${publication.year}-${keyword}`}
@@ -182,6 +224,16 @@ export default function ProfessionalResponsivePage() {
                                             className="underline-offset-4 hover:underline"
                                         >
                                             Download PDF
+                                        </Link>
+                                    ) : null}
+                                    {publication.code ? (
+                                        <Link
+                                            href={publication.code}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="underline-offset-4 hover:underline"
+                                        >
+                                            Source code
                                         </Link>
                                     ) : null}
                                 </div>
@@ -221,6 +273,6 @@ export default function ProfessionalResponsivePage() {
                     </div>
                 </section>
             </div>
-        </>
+        </div>
     );
 }

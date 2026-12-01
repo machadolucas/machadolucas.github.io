@@ -1,96 +1,93 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Desk100, Folder, Progman24, Shdocvw257, Wab321016, Wmsui323926 } from "@react95/icons";
+import { projects } from "@/data/projects";
+import { homeAutomation } from "@/data/homeAutomation";
+import { contactMethods } from "@/data/contact";
 
-const sections = [
-    {
-        href: "/responsive/about",
-        title: "About Lucas",
-        description: "Get the story behind the desktop persona and find a quick summary of who I am.",
-        icon: Progman24,
-        variant: "32x32_4" as const,
-    },
-    {
-        href: "/responsive/professional",
-        title: "Professional",
-        description: "Review my experience, skills, and career timeline without opening a desktop window.",
-        icon: Desk100,
-        variant: "32x32_4" as const,
-    },
-    {
-        href: "/responsive/projects",
-        title: "Projects",
-        description: "Browse the project catalog with the same details available in the desktop explorer.",
-        icon: Folder,
-        variant: "32x32_4" as const,
-    },
-    {
-        href: "/responsive/home-automation",
-        title: "Home Automation",
-        description: "Dive into the custom smart home setup, including hardware, software, and lessons learned.",
-        icon: Wab321016,
-        variant: "32x32_4" as const,
-    },
-    {
-        href: "/responsive/contact",
-        title: "Contact",
-        description: "Reach out directly from the responsive site with email, social media, and messaging links.",
-        icon: Wmsui323926,
-        variant: "32x32_4" as const,
-    },
+const work = [
+  {
+    collection: "Projects",
+    path: "projects",
+    item: projects.find((entry) => entry.slug === "virtual-home"),
+  },
+  {
+    collection: "Projects",
+    path: "projects",
+    item: projects.find((entry) => entry.slug === "nas-drop"),
+  },
+  {
+    collection: "Home Automation",
+    path: "home-automation",
+    item: homeAutomation.find(
+      (entry) => entry.slug === "kindle-home-assistant-dashboard",
+    ),
+  },
 ];
 
 export default function ResponsiveIndexPage() {
-    return (
-        <div className="space-y-12">
-            <section className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-                <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-                    <div className="space-y-4">
-                        <div className="flex items-center gap-3 text-slate-800">
-                            <Shdocvw257 variant="32x32_8" className="h-10 w-10" />
-                            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
-                                Webpage view
-                            </span>
-                        </div>
-                        <div className="space-y-2">
-                            <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-                                Browse the site without the desktop shell
-                            </h1>
-                            <p className="text-base text-slate-600">
-                                For convenience, if you are for example on a mobile device. Each link below mirrors the
-                                content you can open from the Windows 95-inspired desktop, just tuned for phones and tablets.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section className="grid gap-6 sm:grid-cols-2">
-                {sections.map((section) => {
-                    const Icon = section.icon;
-
-                    return (
-                        <Link
-                            key={section.href}
-                            href={section.href}
-                            className="group flex h-full flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
-                        >
-                            <div className="flex items-center gap-3">
-                                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-700 shadow-inner">
-                                    <Icon variant={section.variant} className="h-8 w-8" />
-                                </span>
-                                <div>
-                                    <p className="text-base font-semibold text-slate-900 group-hover:text-slate-700">
-                                        {section.title}
-                                    </p>
-                                </div>
-                            </div>
-                            <p className="text-sm leading-relaxed text-slate-600">
-                                {section.description}
-                            </p>
-                        </Link>
-                    );
-                })}
-            </section>
+  return (
+    <div className="portfolio-index">
+      <section className="portfolio-intro">
+        <div>
+          <h1>Lucas Machado</h1>
+          <p className="portfolio-role">
+            Head of Software and AI at Demola Global
+          </p>
+          <p>
+            I build software for people working together, from team
+            recommendations at Demola to open-source tools for the connected
+            home. I’m based in Tampere, Finland.
+          </p>
+          <nav aria-label="Profile">
+            <Link href="/responsive/professional">
+              Experience &amp; research
+            </Link>
+            <Link href="/responsive/about">About me</Link>
+            <Link href="/responsive/contact">Contact</Link>
+          </nav>
         </div>
-    );
+        <Image
+          src="/lucas.png"
+          alt="Portrait of Lucas Machado"
+          width={240}
+          height={240}
+          priority
+        />
+      </section>
+      <section aria-labelledby="selected-work">
+        <h2 id="selected-work">Selected work</h2>
+        <ul className="selected-work">
+          {work.map(
+            ({ collection, path, item }) =>
+              item && (
+                <li key={item.slug}>
+                  <Link href={`/responsive/${path}/${item.slug}`}>
+                    <span>
+                      <small>{collection}</small>
+                      <strong>{item.title}</strong>
+                      <span>{item.summary}</span>
+                    </span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ),
+          )}
+        </ul>
+        <nav aria-label="Browse collections">
+          <Link href="/responsive/projects">All projects</Link>
+          <Link href="/responsive/home-automation">Home automation</Link>
+        </nav>
+      </section>
+      <footer>
+        <h2>Get in touch</h2>
+        <nav aria-label="Get in touch">
+          {contactMethods.slice(0, 3).map((method) => (
+            <a key={method.label} href={method.href}>
+              {method.label === "Email" ? method.value : method.label}
+            </a>
+          ))}
+        </nav>
+      </footer>
+    </div>
+  );
 }

@@ -45,12 +45,14 @@ rule
 node - <<'JS'
 const fs = require("fs");
 const path = require("path");
+const { registerContentSlug } = require("./scripts/content-slugs.cjs");
 
-let matter;
+let matter, marked;
 try {
     matter = require("gray-matter");
+    ({ marked } = require("marked"));
 } catch {
-    console.log("  ⚠️  gray-matter not installed — run `pnpm install` first.");
+    console.log("  ⚠️  content dependencies are missing — run `pnpm install --frozen-lockfile` first.");
     process.exit(1);
 }
 
@@ -82,9 +84,6 @@ let errors = 0;
 let warnings = 0;
 const err = (where, msg) => { errors++; console.log(`  ❌ ${where}: ${msg}`); };
 const warn = (where, msg) => { warnings++; console.log(`  ⏸️  ${where}: ${msg}`); };
-
-// The generator's exact slug derivation — keep these in lockstep.
-const safeSlugOf = (raw) => String(raw).trim().replace(/[^a-z0-9-_]/gi, "-").toLowerCase();
 
 const allSummaries = new Map();
 
@@ -158,11 +157,10 @@ for (const collection of COLLECTIONS) {
         }
 
         // --- slug ---------------------------------------------------------
-        const slug = safeSlugOf(fm.slug || fileName.replace(/\.md$/i, ""));
-        if (slugs.has(slug)) {
-            err(where, `slug \`${slug}\` already used by ${slugs.get(slug)} — duplicates are silently shadowed (only the first is reachable)`);
-        } else {
-            slugs.set(slug, fileName);
+        try {
+            registerContentSlug(fm.slug, fileName, slugs);
+        } catch (error) {
+            err(where, error.message);
         }
 
         // --- soft frontmatter ---------------------------------------------
@@ -204,19 +202,26 @@ for (const collection of COLLECTIONS) {
 
         // --- local image references ---------------------------------------
         const refs = new Set();
-        for (const m of body.matchAll(/!\[[^\]]*\]\(\s*([^)\s]+)/g)) refs.add(m[1]);
-        for (const m of body.matchAll(/<img[^>]*\ssrc\s*=\s*["']([^"']+)["']/gi)) refs.add(m[1]);
+        marked.walkTokens(marked.lexer(body), (token) => {
+            if (token.type === "image") refs.add(token.href);
+            if (token.type === "html") {
+                for (const match of token.raw.matchAll(/<img\b[^>]*\ssrc\s*=\s*["']([^"']+)["']/gi)) {
+                    refs.add(match[1]);
+                }
+            }
+        });
 
         for (const ref of refs) {
-            if (!ref.startsWith("/")) continue; // external URL or relative — not ours to resolve
+            if (!ref.startsWith("/") || ref.startsWith("//")) continue;
             const clean = ref.split("#")[0].split("?")[0];
-            let target;
+            let decoded;
             try {
-                target = path.join(PUBLIC_DIR, decodeURIComponent(clean));
+                decoded = decodeURIComponent(clean);
             } catch {
-                target = path.join(PUBLIC_DIR, clean);
+                decoded = clean;
             }
-            if (!fs.existsSync(target)) {
+            const target = path.join(PUBLIC_DIR, path.posix.normalize(decoded));
+            if (!fs.statSync(target, { throwIfNoEntry: false })?.isFile()) {
                 err(where, `image \`${ref}\` has no file at public${clean} — the build stays green and it 404s at runtime`);
             }
         }
@@ -224,7 +229,7 @@ for (const collection of COLLECTIONS) {
 
     // --- collection-level -------------------------------------------------
     if (dated > 0 && dated < files.length) {
-        warn(collection.rel, `partly dated (${dated}/${files.length}) — the Win95 Explorer sorts by date while the responsive index does not, so the two surfaces will disagree on order; keep a collection all-dated or all-undated`);
+        warn(collection.rel, `partly dated (${dated}/${files.length}) — the Win95 Explorer groups dated and undated entries; the responsive index uses filename order`);
     }
 
     console.log(`  ✅ ${collection.name}: ${files.length} entry(ies) parsed, ${slugs.size} unique slug(s).`);

@@ -27,6 +27,7 @@ export type Publication = {
     keywords?: string[];
     href?: string;
     pdf?: string;
+    code?: string;
 };
 
 export type EducationEntry = {
@@ -330,6 +331,7 @@ export const publications: Publication[] = [
             "The focus of this work is on the problem of team recommendations, in which teams have multidisciplinary requirements and team members’ selection is based on the match of their skills and the requirements. When assembling multiple teams there is also a challenge of allocating the best members in a fair way between the teams. We formally define the problem and propose a brute force and a faster heuristic method as solutions to create team recommendations to multidisciplinary projects. Furthermore, to increase the fairness between the recommended teams, the K-rounds and Pairs-rounds methods are proposed as variations of the heuristic approach. Several different test scenarios are executed to analyze and compare the effectiveness of these methods.",
         href: "https://doi.org/10.1145/3350546.3352533",
         pdf: "/publications/Web_Intelligence_conference_19.pdf",
+        code: "https://github.com/machadolucas/Team-Recommender",
     },
     {
         title: "The Potentials of Tangible Technologies for Learning Linear Equations",
@@ -354,10 +356,35 @@ export const publications: Publication[] = [
         keywords: ["Recommender systems", "fairness", "group formation", "team recommendation"],
         href: "http://urn.fi/URN:NBN:fi:tuni-201905161729",
         pdf: "http://urn.fi/URN:NBN:fi:tuni-201905161729",
+        code: "https://github.com/machadolucas/Team-Recommender",
     },
 ];
 
 export const publicationsByYear = [...publications].sort((a, b) => b.year - a.year);
+
+export const openSourceContributions = [
+    {
+        project: "Rocket.Chat React Native",
+        title: "OAuth passkey support",
+        description:
+            "I proposed using the system browser for Custom OAuth, co-authored the merged implementation, and validated the sign-in flow on Android against AWS Cognito.",
+        links: [
+            { label: "Original proposal", href: "https://github.com/RocketChat/Rocket.Chat.ReactNative/pull/6987" },
+            { label: "Merged change", href: "https://github.com/RocketChat/Rocket.Chat.ReactNative/pull/7419" },
+            { label: "Release 4.74.0", href: "https://github.com/RocketChat/Rocket.Chat.ReactNative/releases/tag/4.74.0" },
+        ],
+    },
+    {
+        project: "go2rtc",
+        title: "HomeKit camera streaming fix",
+        description:
+            "I fixed a bug where an unread part of a chunked HomeKit response could break the next request on the same connection. I added a regression test that exercises both requests.",
+        links: [
+            { label: "Merged change", href: "https://github.com/AlexxIT/go2rtc/pull/2720" },
+            { label: "Release v1.10.0", href: "https://github.com/AlexxIT/go2rtc/releases/tag/v1.10.0" },
+        ],
+    },
+];
 
 export const honors: Honor[] = [
     {

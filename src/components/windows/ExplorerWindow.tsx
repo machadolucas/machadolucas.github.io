@@ -1,221 +1,122 @@
 "use client";
-
 import { useEffect, useMemo, useRef, useState } from "react";
-import type {
-    ComponentType,
-    KeyboardEvent as ReactKeyboardEvent,
-    MouseEvent as ReactMouseEvent,
-    ReactNode,
-} from "react";
-import { Frame } from "@react95/core";
-import { FileText } from "@react95/icons";
+import { FileText } from "@react95/icons/FileText";
 import type { ExplorerFile } from "@/types/explorer";
-import useModalContentFlex from "@/hooks/useModalContentFlex";
 
-type IconComponentType = ComponentType<{ variant?: string }>;
-
-const defaultIconComponent = FileText as IconComponentType;
-
-type ExplorerWindowProps = {
-    items: ExplorerFile[];
-    onItemOpen: (item: ExplorerFile) => void;
-    emptyMessage?: string;
-    IconComponent?: IconComponentType;
+type Props = {
+  items: ExplorerFile[];
+  onItemOpen: (item: ExplorerFile) => void;
+  emptyMessage?: string;
 };
 
-const ExplorerWindow = ({
-    items,
-    onItemOpen,
-    emptyMessage = "No files were found.",
-    IconComponent = defaultIconComponent,
-}: ExplorerWindowProps) => {
-    const sortedItems = useMemo<ExplorerFile[]>(() => {
-        const parseDate = (value: string | null) => {
-            if (!value) {
-                return null;
-            }
-
-            const timestamp = new Date(value).getTime();
-            return Number.isNaN(timestamp) ? null : timestamp;
-        };
-
-        const sorted = [...items];
-        sorted.sort((a, b) => {
-            const dateA = parseDate(a.date ?? null);
-            const dateB = parseDate(b.date ?? null);
-
-            if (dateA !== null && dateB !== null) {
-                if (dateA === dateB) {
-                    return a.title.localeCompare(b.title);
-                }
-
-                return dateB - dateA;
-            }
-
-            if (dateA !== null) {
-                return -1;
-            }
-
-            if (dateB !== null) {
-                return 1;
-            }
-
-            return a.title.localeCompare(b.title);
-        });
-
-        return sorted;
-    }, [items]);
-
-    const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
-
-    // Derive the effective selection during render: a selected slug is only valid
-    // while it still exists in the current items. Computing it here avoids
-    // synchronising state from an effect (react-hooks/set-state-in-effect).
-    const effectiveSelectedSlug =
-        selectedSlug && sortedItems.some((item) => item.slug === selectedSlug)
-            ? selectedSlug
-            : null;
-
-    const containerRef = useModalContentFlex();
-
-    return (
-        <div
-            ref={containerRef}
-            className="flex flex-1 flex-col overflow-hidden text-slate-800"
-            onMouseDown={(event: ReactMouseEvent<HTMLDivElement>) => {
-                const target = event.target as HTMLElement | null;
-                if (target?.closest("button")) {
-                    return;
-                }
-
-                setSelectedSlug(null);
-            }}
-        >
-            <Frame
-                boxShadow="$in"
-                className="flex-1 overflow-auto bg-white p-3"
-                style={{ minHeight: 0 }}
-            >
-                {sortedItems.length ? (
-                    <div className="flex flex-wrap gap-2">
-                        {sortedItems.map((item) => (
-                            <ExplorerIcon
-                                key={item.slug}
-                                item={item}
-                                isSelected={effectiveSelectedSlug === item.slug}
-                                onSelect={() => setSelectedSlug(item.slug)}
-                                onOpen={() => onItemOpen(item)}
-                                IconComponent={IconComponent}
-                            />
-                        ))}
-                    </div>
-                ) : (
-                    <div className="flex h-full items-center justify-center text-sm text-[#000080]">
-                        <span>{emptyMessage}</span>
-                    </div>
-                )}
-            </Frame>
+export default function ExplorerWindow({
+  items,
+  onItemOpen,
+  emptyMessage = "This folder is empty.",
+}: Props) {
+  const [details, setDetails] = useState(false);
+  const [selected, setSelected] = useState("");
+  const pointer = useRef("");
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    function dismiss(event: PointerEvent | KeyboardEvent) {
+      if (event instanceof KeyboardEvent && event.key !== "Tab") return;
+      if (menu.current?.open && !menu.current.contains(event.target as Node))
+        menu.current.open = false;
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keyup", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keyup", dismiss);
+    };
+  }, []);
+  const files = useMemo(
+    () =>
+      [...items].sort(
+        (a, b) =>
+          (b.date ?? "").localeCompare(a.date ?? "") ||
+          a.title.localeCompare(b.title),
+      ),
+    [items],
+  );
+  function view(value: boolean) {
+    setDetails(value);
+    if (menu.current) {
+      menu.current.open = false;
+      menu.current.querySelector("summary")?.focus();
+    }
+  }
+  return (
+    <div className="explorer">
+      <details
+        ref={menu}
+        className="view-menu"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") view(details);
+        }}
+      >
+        <summary>
+          <u>V</u>iew
+        </summary>
+        <div>
+          <button aria-pressed={!details} onClick={() => view(false)}>
+            Icons
+          </button>
+          <button aria-pressed={details} onClick={() => view(true)}>
+            Details
+          </button>
         </div>
-    );
-};
-
-type ExplorerIconProps = {
-    item: ExplorerFile;
-    isSelected: boolean;
-    onSelect: () => void;
-    onOpen: () => void;
-    IconComponent: IconComponentType;
-};
-
-const ExplorerIcon = ({ item, isSelected, onSelect, onOpen, IconComponent }: ExplorerIconProps) => (
-    <button
-        type="button"
-        onMouseDown={(event: ReactMouseEvent<HTMLButtonElement>) => {
-            event.stopPropagation();
+      </details>
+      <div
+        className="explorer-files"
+        onPointerDown={(e) => {
+          if (e.target === e.currentTarget) setSelected("");
         }}
-        onClick={(event: ReactMouseEvent<HTMLButtonElement>) => {
-            event.preventDefault();
-            onSelect();
-        }}
-        onDoubleClick={(event: ReactMouseEvent<HTMLButtonElement>) => {
-            event.preventDefault();
-            onOpen();
-        }}
-        onKeyDown={(event: ReactKeyboardEvent<HTMLButtonElement>) => {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                onOpen();
-            }
-        }}
-        className={`projects-explorer-icon ${isSelected ? "is-selected" : ""}`}
-    >
-        <ExplorerIconImage isSelected={isSelected}>
-            <IconComponent variant="32x32_4" />
-        </ExplorerIconImage>
-        <span className="projects-explorer-icon__label" title={item.title}>
-            {item.title}
-        </span>
-    </button>
-);
-
-type ExplorerIconImageProps = {
-    isSelected: boolean;
-    children: ReactNode;
-};
-
-const ExplorerIconImage = ({ isSelected, children }: ExplorerIconImageProps) => {
-    const containerRef = useRef<HTMLSpanElement | null>(null);
-    const maskValueRef = useRef<string | null>(null);
-
-    useEffect(() => {
-        const container = containerRef.current;
-
-        if (!container) {
-            return;
-        }
-
-        const ensureMaskValue = () => {
-            if (maskValueRef.current) {
-                return maskValueRef.current;
-            }
-
-            const svgElement = container.querySelector("svg");
-
-            if (!svgElement || typeof window === "undefined") {
-                return null;
-            }
-
-            try {
-                const serializer = new XMLSerializer();
-                const svgString = serializer.serializeToString(svgElement);
-                const encodedSvg = window.btoa(unescape(encodeURIComponent(svgString)));
-                const maskValue = `url("data:image/svg+xml;base64,${encodedSvg}")`;
-                maskValueRef.current = maskValue;
-                return maskValue;
-            } catch (error) {
-                console.error("Failed to encode explorer icon mask", error);
-                return null;
-            }
-        };
-
-        if (isSelected) {
-            const maskValue = ensureMaskValue();
-
-            if (maskValue) {
-                container.classList.add("projects-explorer-icon__image--selected");
-                container.style.setProperty("--projects-icon-mask", maskValue);
-            }
-        } else {
-            container.classList.remove("projects-explorer-icon__image--selected");
-            container.style.removeProperty("--projects-icon-mask");
-        }
-    }, [isSelected]);
-
-    return (
-        <span ref={containerRef} className="projects-explorer-icon__image">
-            {children}
-        </span>
-    );
-};
-
-export default ExplorerWindow;
+      >
+        {details && (
+          <div className="details-heading">
+            <span>Name</span>
+            <span>Date</span>
+          </div>
+        )}
+        <div className={details ? "files-details" : "files-icons"}>
+          {files.map((item) => (
+            <button
+              key={item.slug}
+              className={
+                "projects-explorer-icon" +
+                (item.slug === selected ? " is-selected" : "")
+              }
+              onFocus={() => setSelected(item.slug)}
+              onPointerDown={(e) => {
+                pointer.current = e.pointerType;
+              }}
+              onClick={(e) => {
+                setSelected(item.slug);
+                if (
+                  e.detail === 0 ||
+                  e.detail === 2 ||
+                  pointer.current === "touch" ||
+                  pointer.current === "pen"
+                )
+                  onItemOpen(item);
+              }}
+            >
+              <FileText
+                variant={details ? "16x16_4" : "32x32_4"}
+                aria-hidden="true"
+              />
+              <span className="projects-explorer-icon__label">
+                {item.title}
+              </span>
+              {details && <span>{item.date?.slice(0, 10) ?? "—"}</span>}
+            </button>
+          ))}
+        </div>
+        {!files.length && <p>{emptyMessage}</p>}
+      </div>
+      <div className="window-status-bar">{files.length} object(s)</div>
+    </div>
+  );
+}

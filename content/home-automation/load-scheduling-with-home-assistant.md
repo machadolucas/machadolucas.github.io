@@ -11,7 +11,7 @@ tags:
 fileName: "Load scheduling with Home Assistant.md"
 ---
 
-# **Running the house when electricity is cheapest**
+## **Running the house when electricity is cheapest**
 
 I live in Finland, where electricity is billed at the **Nord Pool** spot price — and increasingly in 15-minute slots rather than by the hour. On a windy night a kilowatt-hour can cost a fraction of what it does during the morning peak. Meanwhile, a surprising amount of what runs in my house doesn't actually care *when* it runs: the hot-water tank just has to be hot before the first shower, the electric floor heating has to reach temperature by morning, the dishwasher has to be finished by breakfast. They care about the deadline, not the clock.
 
@@ -21,7 +21,7 @@ My first attempts were the usual pile of YAML and Jinja automations: find the ch
 
 So I stopped patching automations and split the problem into two clean questions, each as its own Home Assistant integration: **how much** does a load need to run today, and **when** should that run happen?
 
-## **Load Scheduler — deciding _when_**
+### **Load Scheduler — deciding _when_**
 
 [ha-load-scheduler](https://github.com/machadolucas/ha-load-scheduler) is the part that owns the calendar. You point it at a price-forecast sensor (the buy price, and optionally a sell price and a solar-production forecast), then describe each load:
 
@@ -36,7 +36,7 @@ Solar changed the question more than I expected. With panels producing, "is it c
 
 Two design choices I appreciate every day. First, the scheduling engine is plain, testable Python with no Home Assistant dependency, so it has a real test suite behind it instead of living and dying inside automation traces. Second, it's deliberately polite about control: it only ever switches a load **on** for a good reason (cheap price, solar, or a safety floor) and only switches **off** the runs it started itself. That "coexist" behaviour means my normal thermostats and manual switches keep working — the scheduler doesn't fight them. It also gets daylight-saving right, which sounds boring until the one night a year it isn't.
 
-## **Load Need Predictor — deciding _how much_**
+### **Load Need Predictor — deciding _how much_**
 
 The scheduler needs a target, and for most loads that's easy — floor heating and the dishwasher get fixed numbers. The hot-water tank is the awkward one: how many minutes of reheating does it actually need *today*? Heat too little and someone gets a cold shower; heat too much and I've paid to warm water nobody used.
 
@@ -46,7 +46,7 @@ The nice part is that it corrects itself. Every evening it reads how much energy
 
 What that loop couldn't see is that the scheduler is *allowed to skip*. Deferring an expensive day to a cheaper one is the right call, but the deferred runtime used to evaporate, because the next day's target was sized for the next day's occupancy alone. So the predictor now watches the actual relay the scheduler drives, measures how long the load really ran from the switch's on-time, and carries any shortfall forward as a backlog — bounded at twice the daily maximum, so a long outage can't become one absurd overnight run, and worked off across the following days. Anything that heats the tank counts against it, a manual boost included. The same change made the learning stricter: the calibration gain now only updates on **clean** days, with no backlog in play and the load having run roughly the full ask — otherwise a price-driven skip teaches the model that the house needs less hot water, which is precisely the wrong lesson. The `predicted_runtime` sensor reports the pushed *target* now, today's need plus backlog, with a `breakdown` attribute splitting the two.
 
-## **Measuring the tank instead of predicting it**
+### **Measuring the tank instead of predicting it**
 
 The predictor's founding premise is that daily hot-water demand isn't predictable, so the model hedges. The way out of hedging is to stop predicting demand and measure the tank instead. I have no sensor inside the tank — but I do have a cumulative delivered-energy counter on the heater, a whole-house cold-water meter, and a detector that says whether the element is actually drawing power. That turns out to be enough.
 
@@ -56,13 +56,13 @@ Two learned parameters need something to learn against, and the anchor is my fav
 
 Once calibrated, the "how much" story inverts. The **measured** deficit replaces the bookkeeping backlog as the source of truth for what the tank needs — no ledger to keep, and it self-heals through manual boosts, early thermostat trips and skipped days alike. Below a threshold (20 % by default) an optional low-charge boost re-predicts and pushes a bigger target immediately, with hysteresis and a six-hour rate limit, so the scheduler can plan more heating *before* anyone discovers the problem in the shower. The attributes I actually read, though, are the friendly ones: `liters_40c` and `showers_left`.
 
-## **Guessing the day after tomorrow**
+### **Guessing the day after tomorrow**
 
 Nord Pool only publishes prices through tomorrow, so the predictor fits a small regression to *estimate* the day after: daily price against wind and temperature, with a cold-weather interaction. Fit on roughly 356 days including a full winter, it behaves the way intuition says it should — more wind means a lower price (r ≈ −0.23 overall, −0.49 below −5 °C), colder means a higher one (r ≈ −0.45), jointly R² ≈ 0.37. Nowhere near precise, and it doesn't need to be: it only has to tell the scheduler whether tonight is "good enough" or worth holding out for. A pair of `_forecast_mae` / `_forecast_error` sensors keep score of how wrong it's been, which seems the honest way to ship a weak model.
 
 The wind half of that became its own integration. [ha-wind-forecast-fi](https://github.com/machadolucas/ha-wind-forecast-fi) publishes Fingrid and FMI wind-generation forecasts in one canonical schema, which the predictor now reads natively, falling back to the legacy REST sensors I was scraping before.
 
-## **How the two fit together**
+### **How the two fit together**
 
 The handoff is still just one number. The predictor writes its minutes into the scheduler's target `number` for the heater; the scheduler treats that as the goal and books it into the cheapest slots before the deadline. By default the predictor runs in the afternoon, but I'd rather it react the moment tomorrow's prices land, so a tiny automation re-triggers it then:
 
@@ -79,7 +79,7 @@ automation:
           entity_id: button.water_heater_predict_now
 ```
 
-## **Making them explain themselves**
+### **Making them explain themselves**
 
 Both integrations now bundle Lovelace cards whose main job is to justify their own numbers, because "why did it do that" was the last question I still had to answer by reading attributes.
 
@@ -87,7 +87,15 @@ The predictor's card walks the whole chain in plain language — occupancy, base
 
 The scheduler ended up with two. Its status card is now a responsive **tile grid** that follows whatever theme Home Assistant is wearing, each load carrying a 24-hour activity timeline — off, idle, heating, derived from the switch plus the power sensor — with tooltips on hover; it can host plain switches and lights too, so one card replaced an entities card on my dashboard. Alongside it, a **diagnostic card** lays out the targets arithmetic (target, done today, remaining, floor, price cap, scheduled), the planned periods with a cost each, and inline controls. The part I use most is the **scheduling rationale**: a plain-English explanation of why each load skipped or booked what it did and roughly what it will cost, generated by a small tested pure-Python layer rather than improvised in the frontend. The two integrations also meet in the UI now, not only through the target number — the scheduler's card can draw the predictor's tank-charge bar under a load's tile, filling red through green, shimmering while the element heats, showers-left in the tooltip.
 
-## **Living with it**
+### What restarts taught me
+
+*Updated 1 December 2026*
+
+I once saw an eight-second fallback run when the price sensor briefly went unavailable. Load Scheduler now keeps the last good prices for up to 15 minutes while those prices still cover the current time. On restart or reload it waits up to 15 minutes for the first prices and leaves the loads in their current state during that grace period.
+
+Non-contiguous loads now use whole quarter-hours. Previously a fractional runtime target could leave a ten-second gap between slots, causing the relay to switch off and right back on. The scheduler now avoids that sort of short interruption and skips starting partway through a quarter when less than ten minutes are left. [Load Scheduler v0.20.1 changelog](https://github.com/machadolucas/ha-load-scheduler/blob/v0.20.1/CHANGELOG.md)
+
+### **Living with it**
 
 Day to day I mostly don't think about it, which is the whole point. The water heater's target is predicted and automatic; the floor heating and dishwasher run on fixed targets inside their windows; the shared calendar tells me what's scheduled when I'm curious; and when I want hot water *now*, regardless of price, there's a boost button. The one thing I check without meaning to is the tank-charge bar, mostly to see how many showers it thinks are left. The fragile pile of automations is gone.
 

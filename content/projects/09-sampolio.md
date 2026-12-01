@@ -1,6 +1,6 @@
 ---
 title: "Sampolio"
-summary: "A self-hosted personal-finance planner I built to replace budgeting spreadsheets — multi-account cash flow, debt and investment projections, all encrypted on my own server."
+summary: "A self-hosted personal finance planner with cash-flow projections, a shared mortgage ledger and optional read-only bank sync."
 slug: "sampolio"
 tags:
   - Finance
@@ -8,14 +8,12 @@ tags:
   - Self-hosted
 ---
 
-[Sampolio](https://github.com/machadolucas/sampolio "Click to access Sampolio code") is a self-hosted personal-finance planner I built because I'd outgrown my budgeting spreadsheets. I wanted to project years ahead, model loans and investments, and ask "what if?" without either fighting a wall of formulas or handing my entire financial life to a cloud service. So I wrote my own — and it runs on my own server, where the data never leaves.
+*Updated 1 December 2026*
 
-It tracks the boring-but-important basics across multiple accounts and currencies: recurring income and expenses, salaries with tax handling, and custom expense categories. On top of that sit the things spreadsheets are bad at — investment accounts with growth modelling, amortised loans with variable interest rates, and a shared mortgage tracker that handles co-ownership, Euribor rates and equity splits for a jointly-owned home. There are trip and project budgets with grants and per-diems, multi-year cash-flow and net-worth projections, and a scenario mode for playing with "what if I changed jobs / took this loan / moved" without saving anything.
+I built Sampolio after outgrowing my budgeting spreadsheets. I wanted to project cash flow across accounts and currencies, model loans and investments, and see what would happen if I changed jobs or took on a new expense. Scenario changes stay separate from the real plan, so I can explore a decision before committing to it.
 
-Because numbers are easier to feel than to read, it leans on visualisations: **Sankey** diagrams for where income flows, **waterfall** charts for how a balance moves through the month, **treemaps** for expense proportions, and net-worth trends over time.
+The shared mortgage ledger models co-ownership, Euribor resets, amortisation and each person's equity. I can reconcile projected payments against what the bank actually charged. The shared-expense ledger tracks who owes what, and I can link a synced bank transfer to a recorded repayment. When several goals draw from the same account, the planner allocates available funds by priority so each goal gets a realistic estimate.
 
-Under the hood it's **Next.js 16** with the App Router and Server Actions only — there is no REST API, every operation is a server action — in strict TypeScript, with NextAuth for login, PrimeReact and Tailwind for the UI, and ECharts/Chart.js for the charts. Storage is deliberately simple and private: each record is an individually **AES-256-GCM-encrypted** JSON file on disk (PBKDF2-derived keys, per-file salts), passwords are bcrypt-hashed, and there's brute-force lockout, rate limiting and the usual security headers. No external database, nothing phoned home. (It happens to share its stack — Next.js 16, TypeScript, Tailwind v4 — with this very website.)
+Sampolio runs on my own server. One SQLCipher-encrypted SQLite database holds accounts, financial records and sign-in data. The app uses Better Auth for passwords and passkeys. The optional Enable Banking integration retrieves balances and transactions with explicit consent and read-only access.
 
-Running it is the usual clone, `pnpm install`, set a couple of secrets, and `pnpm dev` — or the included deploy script and Dockerfile for a real server. The first account to sign up becomes the admin. It's built to be driven from the keyboard, with a `Cmd+K` command palette and shortcuts for the things I do constantly: log income, log an expense, run the monthly reconcile.
-
-It's open source (MIT) here: **[github.com/machadolucas/sampolio](https://github.com/machadolucas/sampolio)**.
+[Source code](https://github.com/machadolucas/sampolio) · [Architecture](https://github.com/machadolucas/sampolio/blob/main/docs/architecture.md) · [Bank sync](https://github.com/machadolucas/sampolio/blob/main/docs/bank-sync.md)

@@ -1,23 +1,18 @@
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType, SVGProps } from "react";
+import type { ExplorerFile } from "@/types/explorer";
 
-export type IconComponent = ComponentType<Record<string, unknown>>;
-
-export type DesktopApp = {
-    id: string;
-    title: string;
-    label: string;
-    icon: IconComponent;
-    iconVariants: {
-        large: string;
-        small?: string;
-    };
-    windowPosition: {
-        left: number;
-        top: number;
-        width?: number;
-    };
-    content: ReactNode;
-    resizable?: boolean;
-    statusBar?: ReactNode;
-    responsivePath?: string;
+export type IconComponent = ComponentType<
+  SVGProps<SVGSVGElement> & { variant?: "32x32_4" }
+>;
+export type AppInfo = {
+  title: string;
+  icon: IconComponent;
+  width: number;
+  height: number;
+  resizable?: boolean;
+  web?: string;
+};
+export type Article = {
+  collection: "projects" | "home-automation";
+  item: ExplorerFile;
 };

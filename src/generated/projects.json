@@ -1,6 +1,5 @@
 {
-  "generatedAt": "2026-09-11T10:41:38.361Z",
-  "count": 11,
+  "count": 13,
   "projects": [
     {
       "slug": "diagnosys",
@@ -19,7 +18,7 @@
     {
       "slug": "culturedude",
       "title": "CultureDude",
-      "summary": "An iOS port of CultureDude's cultural learning games, helping players prepare for real-world situations through play.",
+      "summary": "An archived iOS port of CultureDude's cultural learning games.",
       "date": null,
       "tags": [
         "Mobile",
@@ -27,7 +26,7 @@
         "Business"
       ],
       "fileName": "CultureDude.md",
-      "contentHtml": "<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://itunes.apple.com/us/app/culturedude/id937261362\" title=\"Click to access CultureDude\">CultureDude</a> is a platform that helps people learn about cultural situations in a fun manner by using cultural games. I developed the port of the game for iOS devices.</p>\n<p><img src=\"/projects/culturedude.jpg\" alt=\"CultureDude\"></p>\n<p>Click <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://itunes.apple.com/us/app/culturedude/id937261362\">here</a> to access the CultureDude app.</p>\n",
+      "contentHtml": "<p><em>Updated 1 December 2026</em></p>\n<p>I developed the iOS port of CultureDude, a quiz game that helped travellers practise everyday and business situations they might encounter abroad. This project is archived. The <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://culturedude.appstor.io/\">archived listing</a> preserves the app description and screenshots.</p>\n<p><img src=\"/projects/culturedude.jpg\" alt=\"CultureDude\"></p>\n",
       "sourceFile": "02-culturedude.md"
     },
     {
@@ -69,7 +68,7 @@
         "Fun"
       ],
       "fileName": "Line Scroller.md",
-      "contentHtml": "<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"http://machadolucas.github.io/linescroller\" title=\"Click to access Line Scroller\">Line Scroller</a> is a little JavaScript game based on creating and deleting paragraphs—built in just a few hours to explore the concept.</p>\n<p><img src=\"/projects/linescroller.jpg\" alt=\"Line Scroller\"></p>\n<p>Click <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"http://machadolucas.github.io/linescroller\">here</a> to play Line Scroller in the browser.</p>\n",
+      "contentHtml": "<p><em>Updated 1 December 2026</em></p>\n<p>Line Scroller started as a little JavaScript experiment in creating and deleting paragraphs on the page. I built the original in a few hours and brought the game into this site&#39;s desktop.</p>\n<p><img src=\"/projects/linescroller.jpg\" alt=\"Line Scroller\"></p>\n<p><a href=\"/?app=line-scroller\">Play Line Scroller</a> · <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://www.machadolucas.me/linescroller/\">Play the original</a> · <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/linescroller\">Original source code</a></p>\n",
       "sourceFile": "05-linescroller.md"
     },
     {
@@ -117,7 +116,7 @@
     {
       "slug": "sampolio",
       "title": "Sampolio",
-      "summary": "A self-hosted personal-finance planner I built to replace budgeting spreadsheets — multi-account cash flow, debt and investment projections, all encrypted on my own server.",
+      "summary": "A self-hosted personal finance planner with cash-flow projections, a shared mortgage ledger and optional read-only bank sync.",
       "date": null,
       "tags": [
         "Finance",
@@ -125,7 +124,7 @@
         "Self-hosted"
       ],
       "fileName": "Sampolio.md",
-      "contentHtml": "<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/sampolio\" title=\"Click to access Sampolio code\">Sampolio</a> is a self-hosted personal-finance planner I built because I&#39;d outgrown my budgeting spreadsheets. I wanted to project years ahead, model loans and investments, and ask &quot;what if?&quot; without either fighting a wall of formulas or handing my entire financial life to a cloud service. So I wrote my own — and it runs on my own server, where the data never leaves.</p>\n<p>It tracks the boring-but-important basics across multiple accounts and currencies: recurring income and expenses, salaries with tax handling, and custom expense categories. On top of that sit the things spreadsheets are bad at — investment accounts with growth modelling, amortised loans with variable interest rates, and a shared mortgage tracker that handles co-ownership, Euribor rates and equity splits for a jointly-owned home. There are trip and project budgets with grants and per-diems, multi-year cash-flow and net-worth projections, and a scenario mode for playing with &quot;what if I changed jobs / took this loan / moved&quot; without saving anything.</p>\n<p>Because numbers are easier to feel than to read, it leans on visualisations: <strong>Sankey</strong> diagrams for where income flows, <strong>waterfall</strong> charts for how a balance moves through the month, <strong>treemaps</strong> for expense proportions, and net-worth trends over time.</p>\n<p>Under the hood it&#39;s <strong>Next.js 16</strong> with the App Router and Server Actions only — there is no REST API, every operation is a server action — in strict TypeScript, with NextAuth for login, PrimeReact and Tailwind for the UI, and ECharts/Chart.js for the charts. Storage is deliberately simple and private: each record is an individually <strong>AES-256-GCM-encrypted</strong> JSON file on disk (PBKDF2-derived keys, per-file salts), passwords are bcrypt-hashed, and there&#39;s brute-force lockout, rate limiting and the usual security headers. No external database, nothing phoned home. (It happens to share its stack — Next.js 16, TypeScript, Tailwind v4 — with this very website.)</p>\n<p>Running it is the usual clone, <code>pnpm install</code>, set a couple of secrets, and <code>pnpm dev</code> — or the included deploy script and Dockerfile for a real server. The first account to sign up becomes the admin. It&#39;s built to be driven from the keyboard, with a <code>Cmd+K</code> command palette and shortcuts for the things I do constantly: log income, log an expense, run the monthly reconcile.</p>\n<p>It&#39;s open source (MIT) here: <strong><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/sampolio\">github.com/machadolucas/sampolio</a></strong>.</p>\n",
+      "contentHtml": "<p><em>Updated 1 December 2026</em></p>\n<p>I built Sampolio after outgrowing my budgeting spreadsheets. I wanted to project cash flow across accounts and currencies, model loans and investments, and see what would happen if I changed jobs or took on a new expense. Scenario changes stay separate from the real plan, so I can explore a decision before committing to it.</p>\n<p>The shared mortgage ledger models co-ownership, Euribor resets, amortisation and each person&#39;s equity. I can reconcile projected payments against what the bank actually charged. The shared-expense ledger tracks who owes what, and I can link a synced bank transfer to a recorded repayment. When several goals draw from the same account, the planner allocates available funds by priority so each goal gets a realistic estimate.</p>\n<p>Sampolio runs on my own server. One SQLCipher-encrypted SQLite database holds accounts, financial records and sign-in data. The app uses Better Auth for passwords and passkeys. The optional Enable Banking integration retrieves balances and transactions with explicit consent and read-only access.</p>\n<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/sampolio\">Source code</a> · <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/sampolio/blob/main/docs/architecture.md\">Architecture</a> · <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/sampolio/blob/main/docs/bank-sync.md\">Bank sync</a></p>\n",
       "sourceFile": "09-sampolio.md"
     },
     {
@@ -155,6 +154,34 @@
       "fileName": "Tapo Camera Manager.md",
       "contentHtml": "<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/tapo-browser\" title=\"Click to access Tapo Camera Manager code\">Tapo Camera Manager</a> is a small local web app for managing TP-Link Tapo cameras: add multiple cameras, watch their live streams in the browser, and browse and download the recordings sitting on each camera&#39;s microSD card as normal <code>.mp4</code> files — all without the Tapo cloud app. It runs entirely on your own machine, reachable only from localhost (<code>http://127.0.0.1:8077</code>); nothing is sent to the cloud.</p>\n<p>Under the hood it&#39;s a <strong>FastAPI</strong> backend with a plain HTML/JS frontend. <strong>pytapo</strong> talks to the cameras for control, recordings and downloads, <strong>go2rtc</strong> bridges each camera&#39;s stream into a browser-playable WebRTC/HLS feed (I&#39;ve verified live view at full 2K on a Tapo C520WS), <strong>ffmpeg</strong> converts downloads into <code>.mp4</code>, and the camera list and download history live in SQLite. Bootstrapping is effectively zero-config: install <code>uv</code> once, then run <code>./run.sh</code> (or <code>run.bat</code> on Windows), and it downloads Python, the dependencies, and the ffmpeg and go2rtc binaries into a local <code>bin/</code> folder on first launch before opening the browser. Internet is only needed that first time.</p>\n<p>Below the live view sits a comprehensive, capability-gated controls panel — night vision, HDR, flip, LED, speaker/mic volume, motion/person/vehicle/pet detections, pan-tilt on PTZ models, privacy mode, siren, reboot — showing only the controls your specific camera actually supports, each with a tooltip explaining what it does.</p>\n<p>It was inspired by JurajNyiri&#39;s <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/JurajNyiri/HomeAssistant-Tapo-Control\">HomeAssistant-Tapo-Control</a> and built on the same pytapo library. Code&#39;s here: <strong><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/tapo-browser\">github.com/machadolucas/tapo-browser</a></strong>.</p>\n",
       "sourceFile": "11-tapo-browser.md"
+    },
+    {
+      "slug": "virtual-home",
+      "title": "Virtual Home",
+      "summary": "A self-hosted household maintenance app that links equipment, plans, supplies and live Home Assistant state to a 3D model.",
+      "date": null,
+      "tags": [
+        "3D",
+        "Home Assistant",
+        "Self-hosted"
+      ],
+      "fileName": "Virtual Home.md",
+      "contentHtml": "<p>I built Virtual Home to answer questions that a folder of manuals and a home automation dashboard couldn&#39;t answer on their own. Where is the equipment? When was it last serviced? What parts do I need, and which steps did I follow last time?</p>\n<p>The app connects equipment and infrastructure in a 3D workspace to maintenance plans, step-by-step procedures, inventory and documents. Home Assistant supplies live state and sends actionable reminders. A separate worker handles recurring work and notification delivery. Completing a procedure can record the work and deduct the supplies used in one transaction.</p>\n<p>I separated the application from the house data early in the design. The app loads a versioned model package with stable IDs for floors, rooms and surfaces. It can update the model package while keeping equipment and annotations tied to those IDs. The public repository includes a synthetic house that exercises the same model-loading and picking code. It contains no household records or real floor plans.</p>\n<p><img src=\"/projects/virtual-home.webp\" alt=\"The synthetic test house assembled and with its roof and floors separated\"></p>\n<p><em>Rendered from the public test fixture.</em></p>\n<p>Virtual Home runs locally with Next.js, TypeScript, SQLite and React Three Fiber. The optional MCP connection has separately scoped, revocable credentials. It can prepare consequential changes for a household member to review and approve in the app.</p>\n<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/virtual-home\">Source code</a> · <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/virtual-home/blob/main/docs/architecture.md\">Architecture</a> · <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/virtual-home/tree/main/tests/fixtures/model/house-model\">Public synthetic house fixture</a></p>\n",
+      "sourceFile": "12-virtual-home.md"
+    },
+    {
+      "slug": "nas-drop",
+      "title": "NAS Drop",
+      "summary": "A macOS utility that verifies files copied to an SMB share before moving them into place.",
+      "date": null,
+      "tags": [
+        "macOS",
+        "Storage",
+        "Reliability"
+      ],
+      "fileName": "NAS Drop.md",
+      "contentHtml": "<p>I built NAS Drop after discovering that videos I had copied to my NAS were damaged. Finder had reported success and the files had the right sizes. The damaged ranges were filled with zeros, almost always starting on a 4 KiB boundary.</p>\n<p>I copied the same six files on the same Mac, Wi-Fi and SMB session using two methods. All six Finder copies were corrupted. All six copies made with <code>cp -R</code> matched the source byte for byte. My first verification attempt also missed corruption because the Mac could read back its own cached bytes. A second machine reading from the same share helped expose that gap.</p>\n<p>The macOS app copies each item to a temporary path, re-reads the bytes with the local cache bypassed, and compares SHA-256 digests before moving the copy into place. A failed verification leaves the existing destination untouched. The queue also shows where each file is going and lets me pause, retry or review filename matches before copying.</p>\n<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/nas-drop\">Source code</a> · <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://github.com/machadolucas/nas-drop/blob/main/docs/INVESTIGATION.md\">Copy investigation and measurements</a></p>\n",
+      "sourceFile": "13-nas-drop.md"
     }
   ]
 }

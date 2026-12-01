@@ -26,11 +26,12 @@ echo "Repo: $ROOT"
 echo
 
 note "Guarded pins (re-verify each run — see SKILL.md):"
-note "  • eslint / eslint-config-next / bundled eslint-plugin-* → held at 9.x (config-next caps plugins at ^9)."
+note "  • eslint → check the target Next lint config and its bundled plugins before moving major."
 note "  • typescript → check the typescript-eslint peer before any TS major."
-note "  • @types/react / @types/react-dom → bump the package.json 'overrides' value too; track React 19."
-note "  • @types/node → track the build Node major (CI = Node 24)."
-note "  • marked major → re-verify the custom link renderer in scripts/generate-projects.cjs."
+note "  • @types/react / @types/react-dom → update overrides in pnpm-workspace.yaml too."
+note "  • @types/node → track the build Node major (CI = Node 26)."
+note "  • marked → re-verify generated Markdown link attributes."
+note "  • pnpm may report an older version while a new release is in the default 24-hour cooldown."
 echo
 
 rule
@@ -49,6 +50,10 @@ rule
 if command -v npm >/dev/null 2>&1; then
   echo "• eslint-config-next@latest peerDependencies:"
   npm view eslint-config-next@latest peerDependencies 2>/dev/null || echo "  (lookup failed)"
+  for plugin in eslint-plugin-react eslint-plugin-react-hooks eslint-plugin-jsx-a11y eslint-plugin-import; do
+    echo "• $plugin@latest peerDependencies.eslint:"
+    npm view "$plugin@latest" peerDependencies.eslint 2>/dev/null || echo "  (lookup failed)"
+  done
   echo "• typescript-eslint@latest peerDependencies.typescript:"
   npm view typescript-eslint@latest peerDependencies.typescript 2>/dev/null || echo "  (lookup failed)"
 else

@@ -5,19 +5,14 @@ const fs = require("fs");
 const path = require("path");
 const matter = require("gray-matter");
 const { marked } = require("marked");
+const { registerContentSlug } = require("./content-slugs.cjs");
 
 const defaultLink = marked.Renderer.prototype.link;
 
 marked.use({
     renderer: {
-        link(href, title, text) {
-            const html = defaultLink.call(this, href, title, text);
-
-            if (typeof html !== "string" || html.includes("target=")) {
-                return html;
-            }
-
-            return html.replace(
+        link(token) {
+            return defaultLink.call(this, token).replace(
                 /<a\s+/i,
                 '<a target="_blank" rel="noreferrer noopener" '
             );
@@ -61,6 +56,7 @@ function loadEntries(contentDir, manifestKey) {
         .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
         .map((entry) => entry.name)
         .sort();
+    const slugs = new Map();
 
     return entries.map((fileName) => {
         const filePath = path.join(contentDir, fileName);
@@ -73,13 +69,17 @@ function loadEntries(contentDir, manifestKey) {
             );
         }
 
-        const slug = (frontmatter.slug || fileName.replace(/\.md$/i, "")).trim();
-        const safeSlug = slug.replace(/[^a-z0-9-_]/gi, "-").toLowerCase();
+        let slug;
+        try {
+            slug = registerContentSlug(frontmatter.slug, fileName, slugs);
+        } catch (error) {
+            throw new Error(`${manifestKey} markdown file "${fileName}": ${error.message}`, { cause: error });
+        }
 
         const html = marked.parse(content, { async: false });
 
         return {
-            slug: safeSlug,
+            slug,
             title: String(frontmatter.title),
             summary: frontmatter.summary ? String(frontmatter.summary) : "",
             date: frontmatter.date ? new Date(frontmatter.date).toISOString() : null,
@@ -97,7 +97,6 @@ function loadEntries(contentDir, manifestKey) {
 
 function writeManifest(manifestKey, items, outputFile, collectionName) {
     const manifest = {
-        generatedAt: new Date().toISOString(),
         count: items.length,
         [manifestKey]: items,
     };
@@ -108,9 +107,13 @@ function writeManifest(manifestKey, items, outputFile, collectionName) {
 
 function main() {
     ensureDirectories();
-    COLLECTIONS.forEach((collection) => {
-        const entries = loadEntries(collection.contentDir, collection.manifestKey);
-        writeManifest(collection.manifestKey, entries, collection.outputFile, collection.name);
+    const manifests = COLLECTIONS.map((collection) => ({
+        ...collection,
+        entries: loadEntries(collection.contentDir, collection.manifestKey),
+    }));
+
+    manifests.forEach(({ manifestKey, entries, outputFile, name }) => {
+        writeManifest(manifestKey, entries, outputFile, name);
     });
 }
 

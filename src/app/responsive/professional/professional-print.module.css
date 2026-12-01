@@ -1,0 +1,146 @@
+.printHeader {
+    display: none;
+}
+
+@page professional-resume {
+    margin: 14mm 15mm;
+}
+
+@media print {
+    body:has(.resume) {
+        page: professional-resume;
+        background: white;
+        color: black;
+    }
+
+    body:has(.resume) > div:has(> main > .resume) {
+        min-height: 0;
+        background: white;
+    }
+
+    body:has(.resume) > div:has(> main > .resume) > header,
+    .resume .screenOnly {
+        display: none;
+    }
+
+    main:has(> .resume) {
+        max-width: none;
+        padding: 0;
+    }
+
+    .resume {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10pt;
+        line-height: 1.28;
+    }
+
+    .resume :is(p, li, span, a) {
+        color: inherit;
+        font-size: inherit;
+        line-height: inherit;
+        letter-spacing: normal;
+        text-transform: none;
+    }
+
+    .resume a {
+        text-decoration: underline;
+        text-underline-offset: 0.12em;
+    }
+
+    .printHeader {
+        display: block;
+        padding-bottom: 8pt;
+        border-bottom: 1pt solid #222;
+        break-inside: avoid;
+    }
+
+    .printHeader h1 {
+        font-size: 24pt;
+        line-height: 1.1;
+    }
+
+    .printHeader p {
+        margin-top: 3pt;
+    }
+
+    .printHeader a + a {
+        margin-left: 12pt;
+    }
+
+    .sections > section {
+        display: block;
+        margin: 10pt 0 0;
+    }
+
+    .sections > section > * {
+        margin: 0;
+    }
+
+    .sections > section > :is(p, h2),
+    .sections > section > div > h2,
+    .sections > section > div > div > h2 {
+        margin: 0 0 5pt;
+        font-size: 13pt;
+        font-weight: 700;
+        line-height: 1.2;
+        break-after: avoid;
+    }
+
+    .sections > section > div > p,
+    .sections > section > div > div > p {
+        display: none;
+    }
+
+    .sections > section > div {
+        display: block;
+    }
+
+    .resume :is(article, .roles > div, .sections > section:last-child li) {
+        margin: 0 0 5pt;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .resume article header {
+        gap: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .resume article :is(h2, h3) {
+        margin: 0;
+        font-size: 11pt;
+        line-height: 1.3;
+    }
+
+    .resume article :is(p, ul, .roles, div:has(> a)) {
+        margin-block: 1pt 0;
+    }
+
+    .resume article ul {
+        padding-inline-start: 14pt;
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+    .resume article ul > li,
+    .resume .roles > div {
+        margin: 0 0 2pt;
+    }
+
+    .sections > section:last-child ul {
+        display: block;
+        margin: 0 0 6pt;
+    }
+
+    .sections > section:last-child li p {
+        display: inline;
+    }
+
+    .sections > section:last-child li p + p::before {
+        content: " — ";
+    }
+}

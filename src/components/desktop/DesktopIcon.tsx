@@ -1,108 +1,57 @@
-"use client";
+import { useRef } from "react";
+import type { MouseEvent } from "react";
+import type { IconComponent } from "./types";
 
-import { useEffect, useRef } from "react";
-import type { MouseEvent as ReactMouseEvent } from "react";
-import type { DesktopApp } from "./types";
-
-type DesktopIconProps = {
-    app: DesktopApp;
-    isSelected: boolean;
-    onActivate: () => void;
-    onFocus: () => void;
+type Props = {
+  label: string;
+  icon: IconComponent;
+  href?: string;
+  selected: boolean;
+  onSelect: () => void;
+  onOpen: () => void;
 };
 
-const DesktopIcon = ({ app, isSelected, onActivate, onFocus }: DesktopIconProps) => {
-    const Icon = app.icon;
-    const imageRef = useRef<HTMLDivElement | null>(null);
-    const maskValueRef = useRef<string | null>(null);
-
-    useEffect(() => {
-        const container = imageRef.current;
-
-        if (!container) {
-            return;
-        }
-
-        const ensureMaskValue = () => {
-            if (maskValueRef.current) {
-                return maskValueRef.current;
-            }
-
-            const svgElement = container.querySelector("svg");
-
-            if (!svgElement || typeof window === "undefined") {
-                return null;
-            }
-
-            try {
-                const serializer = new XMLSerializer();
-                const svgString = serializer.serializeToString(svgElement);
-                const encodedSvg = window.btoa(unescape(encodeURIComponent(svgString)));
-                const maskValue = `url("data:image/svg+xml;base64,${encodedSvg}")`;
-                maskValueRef.current = maskValue;
-                return maskValue;
-            } catch (error) {
-                console.error("Failed to encode icon mask", error);
-                return null;
-            }
-        };
-
-        if (isSelected) {
-            const maskValue = ensureMaskValue();
-
-            if (maskValue) {
-                container.style.setProperty("--desktop-icon-mask", maskValue);
-            }
-        } else {
-            container.style.removeProperty("--desktop-icon-mask");
-        }
-    }, [isSelected]);
-
-    const handleClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
-        if (event.detail >= 2) {
-            onActivate();
-        } else {
-            onFocus();
-        }
-    };
-
+export default function DesktopIcon({
+  label,
+  icon: Icon,
+  href,
+  selected,
+  onSelect,
+  onOpen,
+}: Props) {
+  const pointer = useRef("");
+  const content = (
+    <>
+      <Icon variant="32x32_4" aria-hidden="true" />
+      <span>{label}</span>
+    </>
+  );
+  const common = {
+    className: "desktop-icon" + (selected ? " selected" : ""),
+    onFocus: onSelect,
+    onPointerDown: (event: React.PointerEvent) => {
+      pointer.current = event.pointerType;
+    },
+  };
+  if (href)
     return (
-        <button
-            type="button"
-            className="flex w-[84px] flex-col items-center gap-2 text-sm text-white focus:outline-none"
-            onClick={handleClick}
-            onDoubleClick={onActivate}
-            onMouseDown={(event) => {
-                event.stopPropagation();
-            }}
-            onTouchEnd={(event) => {
-                event.preventDefault();
-                onActivate();
-            }}
-            onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    onActivate();
-                }
-            }}
-        >
-            <div
-                ref={imageRef}
-                className={`desktop-icon-image ${isSelected ? "desktop-icon-image-selected" : ""}`}
-            >
-                <Icon variant={app.iconVariants.large} className="h-12 w-12" />
-            </div>
-            <span
-                className={`block px-[1px] text-center leading-tight ${isSelected
-                    ? "border border-dotted border-white bg-[#000080] text-white"
-                    : "border border-[#018281] bg-[#018281] text-white"
-                    }`}
-            >
-                {app.label}
-            </span>
-        </button>
+      <a {...common} href={href}>
+        {content}
+      </a>
     );
-};
-
-export type { DesktopIconProps };
-export default DesktopIcon;
+  function click(event: MouseEvent) {
+    onSelect();
+    if (
+      event.detail === 0 ||
+      event.detail === 2 ||
+      pointer.current === "touch" ||
+      pointer.current === "pen"
+    )
+      onOpen();
+  }
+  return (
+    <button type="button" {...common} onClick={click}>
+      {content}
+    </button>
+  );
+}

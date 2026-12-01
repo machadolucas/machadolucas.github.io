@@ -10,6 +10,7 @@ import {
     formatDuration,
     honors,
     languages,
+    openSourceContributions,
     publicationsByYear,
 } from "@/data/professional";
 
@@ -24,8 +25,18 @@ const ScrollableTabPanel = ({ children }: PropsWithChildren) => {
 };
 
 const ExperienceWindow = () => (
-    <div className="grid grid-rows-[auto_1fr] overflow-hidden p-1">
-        <Tabs defaultActiveTab="Experience" style={{ flex: "1 1 auto", flexWrap: "wrap" }}>
+    <div className="grid grid-rows-[auto_auto_minmax(0,1fr)] overflow-hidden p-1">
+        <div className="flex justify-end px-3 py-2">
+            <a
+                href="/responsive/professional?print=1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-[#808080] bg-[#c0c0c0] px-3 py-1 text-sm font-semibold shadow-[inset_1px_1px_white,inset_-1px_-1px_#404040] active:shadow-[inset_1px_1px_#404040]"
+            >
+                Print Résumé
+            </a>
+        </div>
+        <Tabs defaultActiveTab="Experience" style={{ flexWrap: "wrap" }}>
             <Tab title="Experience">
                 <ScrollableTabPanel>
                     <div className="grid flex-1 gap-4 overflow-y-auto p-4">
@@ -92,6 +103,32 @@ const ExperienceWindow = () => (
                                 </Frame>
                             );
                         })}
+                    </div>
+                </ScrollableTabPanel>
+            </Tab>
+            <Tab title="Open Source">
+                <ScrollableTabPanel>
+                    <div className="grid flex-1 content-start gap-4 overflow-y-auto p-4">
+                        {openSourceContributions.map((contribution) => (
+                            <Frame key={contribution.project} boxShadow="$out" className="space-y-2 bg-white p-4">
+                                <h3 className="text-base font-semibold text-[#000080]">{contribution.project}</h3>
+                                <p className="text-sm font-semibold text-slate-900">{contribution.title}</p>
+                                <p className="text-sm leading-relaxed text-slate-800">{contribution.description}</p>
+                                <div className="flex flex-wrap gap-3 text-xs font-semibold">
+                                    {contribution.links.map((link) => (
+                                        <a
+                                            key={link.href}
+                                            href={link.href}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="text-[#000080] underline-offset-2 hover:underline"
+                                        >
+                                            {link.label}
+                                        </a>
+                                    ))}
+                                </div>
+                            </Frame>
+                        ))}
                     </div>
                 </ScrollableTabPanel>
             </Tab>
@@ -203,6 +240,16 @@ const ExperienceWindow = () => (
                                     ) : (
                                         <span className="italic text-[#777]">Place PDF in public/publications</span>
                                     )}
+                                    {publication.code ? (
+                                        <a
+                                            href={publication.code}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="text-[#000080] hover:underline"
+                                        >
+                                            Source code
+                                        </a>
+                                    ) : null}
                                 </div>
                             </Frame>
                         ))}

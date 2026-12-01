@@ -8,8 +8,10 @@ tags:
   - Fun
 ---
 
-[Line Scroller](http://machadolucas.github.io/linescroller "Click to access Line Scroller") is a little JavaScript game based on creating and deleting paragraphs—built in just a few hours to explore the concept.
+*Updated 1 December 2026*
+
+Line Scroller started as a little JavaScript experiment in creating and deleting paragraphs on the page. I built the original in a few hours and brought the game into this site's desktop.
 
 ![Line Scroller](/projects/linescroller.jpg)
 
-Click [here](http://machadolucas.github.io/linescroller) to play Line Scroller in the browser.
+<a href="/?app=line-scroller">Play Line Scroller</a> · [Play the original](https://www.machadolucas.me/linescroller/) · [Original source code](https://github.com/machadolucas/linescroller)

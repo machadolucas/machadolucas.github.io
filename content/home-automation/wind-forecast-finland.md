@@ -10,13 +10,13 @@ tags:
 fileName: "Wind Forecast Finland.md"
 ---
 
-# **Finland's wind forecast, in megawatts, without the sharp edges**
+## **Finland's wind forecast, in megawatts, without the sharp edges**
 
 In Finland, wind is what makes electricity cheap. I'm billed at the **Nord Pool** spot price, and the relationship is blunt: a windy night is a cheap night, and a cheap night is when my load scheduler runs the hot-water tank, the floor heating and the dishwasher. So the national wind-power generation forecast is the input that decides when my house does its work.
 
 Two places publish it for free: **Fingrid**, the Finnish TSO, as open-data dataset 245 in 15-minute buckets (free API key from [data.fingrid.fi](https://data.fingrid.fi)), and the **Finnish Meteorological Institute**, hourly, on a public CDN feed with no key at all. Both are just JSON over HTTP, so for a long time I read them with hand-rolled REST and template sensors. That worked — in the way such things work.
 
-## **The three sharp edges**
+### **The three sharp edges**
 
 **REST sensors have no cache.** A network blip or a restart at the wrong moment leaves the sensor empty until the next successful poll — precisely when a scheduler consuming the forecast most needs a number to plan around. So every source here persists its last-good snapshot to an HA `Store` and reloads it at startup; a failed fetch serves the cache rather than emptying the entity. That never-go-empty contract is the whole reason this is an integration and not three lines of YAML.
 
@@ -35,7 +35,7 @@ Two places publish it for free: **Fingrid**, the Finnish TSO, as open-data datas
 }
 ```
 
-## **What you actually get**
+### **What you actually get**
 
 A singleton hub — only one Finland per HA instance — with a subentry each for Fingrid, FMI, and an optional **Combined** view that takes one source as primary and fills true gaps from the other. Per source: a main sensor whose state is the current hour in MW (`device_class: power`, so proper long-term statistics) and a "next 24 h" sensor holding the average plus min/max and their times as attributes on one entity rather than four. The bulky `forecast` list stays out of the recorder.
 

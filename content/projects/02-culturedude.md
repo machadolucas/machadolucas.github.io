@@ -1,6 +1,6 @@
 ---
 title: "CultureDude"
-summary: "An iOS port of CultureDude's cultural learning games, helping players prepare for real-world situations through play."
+summary: "An archived iOS port of CultureDude's cultural learning games."
 slug: "culturedude"
 tags:
   - Mobile
@@ -8,8 +8,8 @@ tags:
   - Business
 ---
 
-[CultureDude](https://itunes.apple.com/us/app/culturedude/id937261362 "Click to access CultureDude") is a platform that helps people learn about cultural situations in a fun manner by using cultural games. I developed the port of the game for iOS devices.
+*Updated 1 December 2026*
+
+I developed the iOS port of CultureDude, a quiz game that helped travellers practise everyday and business situations they might encounter abroad. This project is archived. The [archived listing](https://culturedude.appstor.io/) preserves the app description and screenshots.
 
 ![CultureDude](/projects/culturedude.jpg)
-
-Click [here](https://itunes.apple.com/us/app/culturedude/id937261362) to access the CultureDude app.
