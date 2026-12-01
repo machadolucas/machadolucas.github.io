@@ -1,5 +1,9 @@
 import { Computer3 } from "@react95/icons/Computer3";
 import { Desk100 } from "@react95/icons/Desk100";
+import { FolderSettings } from "@react95/icons/FolderSettings";
+import { Main600 } from "@react95/icons/Main600";
+import { RecycleFull } from "@react95/icons/RecycleFull";
+import { Syncui120 } from "@react95/icons/Syncui120";
 import { FileFind } from "@react95/icons/FileFind";
 import { Folder } from "@react95/icons/Folder";
 import { MediaCd } from "@react95/icons/MediaCd";
@@ -63,8 +67,33 @@ export const programs = {
     title: "Display Properties",
     icon: Desk100,
     width: 365,
-    height: 252,
+    height: 342,
     resizable: false,
+  },
+  "recycle-bin": {
+    title: "Recycle Bin",
+    icon: RecycleFull,
+    width: 610,
+    height: 450,
+  },
+  briefcase: {
+    title: "My Briefcase",
+    icon: Syncui120,
+    width: 690,
+    height: 565,
+  },
+  "control-panel": {
+    title: "Control Panel",
+    icon: FolderSettings,
+    width: 400,
+    height: 220,
+  },
+  "power-management": {
+    title: "Power Management",
+    icon: Main600,
+    width: 740,
+    height: 615,
+    web: "/responsive/home-automation/load-scheduling-with-home-assistant",
   },
   find: {
     title: "Find Files or Folders",
@@ -89,4 +118,6 @@ export const shortcuts = [
   "projects",
   "web",
   "home-automation",
+  "recycle-bin",
+  "briefcase",
 ] as const;

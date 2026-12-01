@@ -3,13 +3,21 @@
 Lucas Machado’s personal website at [www.machadolucas.me](https://www.machadolucas.me).
 
 - **Desktop** at `/` presents the site in a Windows 95-inspired shell with a Start menu,
-  draggable windows, an Explorer, and a starfield screensaver. Open Find Files or Folders,
+  draggable windows, Explorer, and selectable screensavers. Open Find Files or Folders,
   Display Properties, and Shut Down from the Start menu.
 - **Responsive site** at `/responsive` presents the about, professional, projects, home
   automation, and contact sections. Use `/responsive/professional?print=1` for the printable
   professional page.
 - **Line Scroller** launches from the desktop or `/?app=line-scroller`. Press P to play or
   pause, R to restart, and Left or Right to dodge obstacles. The window also offers touch controls.
+- **Recycle Bin** (`/?app=recycle-bin`) holds discarded engineering ideas. Select a file to
+  read the evidence and open its original project.
+- **Power Management** (`/?app=power-management`) opens from Start → Control Panel. Schedule
+  the water heater against an illustrative Finnish winter day's prices and compare costs at 07:00.
+- **My Briefcase** (`/?app=briefcase`) packs selected work and a résumé into an offline HTML
+  download with the storage budget of a formatted 1.44 MB floppy.
+- **3D Maze** is in Start → Display Properties (`/?app=display`). Choose the animation and
+  select Preview to tour the public synthetic house from Virtual Home. The choice also applies to Stand by.
 
 ## Development
 
@@ -29,6 +37,7 @@ before starting the preview, or use `PORT=3667 pnpm start`.
 |---|---|
 | `pnpm dev` | Generate content and start the development server |
 | `pnpm lint` | Run ESLint with the Next.js flat configuration |
+| `pnpm test` | Check the power scheduler’s energy, cost, deadline, and thermostat calculations |
 | `pnpm build` | Generate content, check types, and export the static site to `out/` |
 | `pnpm start` | Serve the built export over loopback |
 | `.claude/skills/create-post/validate-content.sh` | Check content without regenerating the manifests |

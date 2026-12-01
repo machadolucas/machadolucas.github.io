@@ -1,25 +1,25 @@
 import { useSyncExternalStore } from "react";
 
-type Preference = "sound" | "saver";
+export type SaverStyle = "Starfield" | "3D Maze";
+type Preference = "sound" | "saver" | "saver-style";
 const changeEvent = "desktop-settings-changed";
-const sessionValues = new Map<Preference, boolean>();
+const sessionValues = new Map<Preference, string>();
 
 function read(name: Preference) {
+  if (sessionValues.has(name)) return sessionValues.get(name);
   try {
-    const value = localStorage.getItem("desktop-" + name);
-    if (value !== null) return value === "on";
+    return localStorage.getItem("desktop-" + name);
   } catch {
-    // Private browsing can restrict storage.
+    return null;
   }
-  return sessionValues.get(name) ?? true;
 }
 
-function save(name: Preference, enabled: boolean) {
-  sessionValues.set(name, enabled);
+function write(name: Preference, value: string) {
   try {
-    localStorage.setItem("desktop-" + name, enabled ? "on" : "off");
+    localStorage.setItem("desktop-" + name, value);
+    sessionValues.delete(name);
   } catch {
-    // The preference still applies for this session.
+    sessionValues.set(name, value);
   }
   window.dispatchEvent(new Event(changeEvent));
 }
@@ -36,13 +36,25 @@ function subscribe(notify: () => void) {
 export function useDisplayPreferences() {
   const sound = useSyncExternalStore(
     subscribe,
-    () => read("sound"),
+    () => read("sound") !== "off",
     () => true,
   );
   const saver = useSyncExternalStore(
     subscribe,
-    () => read("saver"),
+    () => read("saver") !== "off",
     () => true,
   );
-  return { sound, saver, save };
+  const saverStyle = useSyncExternalStore<SaverStyle>(
+    subscribe,
+    () => (read("saver-style") === "3D Maze" ? "3D Maze" : "Starfield"),
+    () => "Starfield",
+  );
+  return {
+    sound,
+    saver,
+    saverStyle,
+    save: (name: "sound" | "saver", enabled: boolean) =>
+      write(name, enabled ? "on" : "off"),
+    setSaverStyle: (style: SaverStyle) => write("saver-style", style),
+  };
 }

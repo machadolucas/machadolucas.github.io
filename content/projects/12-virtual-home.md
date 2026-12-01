@@ -18,6 +18,8 @@ I separated the application from the house data early in the design. The app loa
 
 *Rendered from the public test fixture.*
 
+For a walk through the fixture, open [Display Properties](/?app=display), choose **3D Maze**, and select **Preview**.
+
 Virtual Home runs locally with Next.js, TypeScript, SQLite and React Three Fiber. The optional MCP connection has separately scoped, revocable credentials. It can prepare consequential changes for a household member to review and approve in the app.
 
 [Source code](https://github.com/machadolucas/virtual-home) · [Architecture](https://github.com/machadolucas/virtual-home/blob/main/docs/architecture.md) · [Public synthetic house fixture](https://github.com/machadolucas/virtual-home/tree/main/tests/fixtures/model/house-model)

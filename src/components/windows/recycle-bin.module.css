@@ -1,0 +1,75 @@
+.bin {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  gap: 4px;
+  padding: 2px;
+}
+.files,
+.preview {
+  background: white;
+  box-shadow: var(--sunken);
+  padding: 3px;
+}
+.columns,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+}
+.columns span {
+  background: var(--material);
+  box-shadow: var(--raised);
+  padding: 3px 6px;
+}
+.row {
+  color: #080808;
+  cursor: default;
+}
+.row > span {
+  padding: 4px 6px;
+}
+.row > :first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.row svg,
+.preview header svg {
+  flex: none;
+}
+.row[aria-pressed="true"] {
+  background: navy;
+  color: white;
+}
+.preview {
+  flex: 1;
+  padding: 12px 16px;
+}
+.preview header {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid silver;
+}
+.preview h2 {
+  font-size: 17px;
+  font-weight: bold;
+  color: navy;
+  line-height: 1.25;
+}
+.preview dt {
+  margin-top: 10px;
+  font-weight: bold;
+}
+.preview dd {
+  margin: 3px 0 0;
+  line-height: 1.45;
+}
+.preview button {
+  margin: 12px 0 2px;
+}

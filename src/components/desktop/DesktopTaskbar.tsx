@@ -18,6 +18,7 @@ const items: Item[] = [
           { program: "favorite-songs" },
         ],
       },
+      { program: "briefcase" },
     ],
   },
   { program: "about" },
@@ -26,6 +27,7 @@ const items: Item[] = [
   { program: "home-automation" },
   { program: "contact" },
   { program: "find" },
+  { program: "control-panel" },
   { program: "display" },
   { program: "shutdown" },
 ];

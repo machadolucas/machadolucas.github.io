@@ -1,0 +1,317 @@
+.challenge {
+    display: grid;
+    container-type: inline-size;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    max-width: 640px;
+    box-sizing: border-box;
+    margin-inline: auto;
+    padding: 10px;
+    color: #141414;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.heading h2 {
+    color: #000080;
+    font-size: 1.125rem;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.heading p {
+    margin-top: 3px;
+}
+
+.day,
+.comparison {
+    padding: 7px 8px;
+    background: #e8e8e8;
+    box-shadow: inset 1px 1px #808080, inset -1px -1px #fff;
+}
+
+.dayHeading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 6px;
+    margin-bottom: 4px;
+}
+
+.dayHeading h3,
+.comparison h3 {
+    color: #000080;
+    font-weight: bold;
+}
+
+.dayHeading span {
+    font-size: 0.75rem;
+}
+
+.chart {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(96, minmax(0, 1fr));
+    align-items: end;
+    height: 45px;
+    overflow: hidden;
+    background: linear-gradient(to right, #dce8f1 0 29.1667%, #fafafa 29.1667%);
+    border-block-end: 1px solid #676767;
+}
+
+.chart span {
+    background: #8d9297;
+    box-shadow: inset -1px 0 rgb(255 255 255 / 28%);
+}
+
+.chart [data-before-deadline="true"] {
+    background: #42658a;
+}
+
+.chart [data-selected="true"] {
+    background: #286037;
+}
+
+.chart::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 29.1667%;
+    border-left: 1px dashed #245075;
+    pointer-events: none;
+    content: "";
+}
+
+.axis {
+    position: relative;
+    height: 1.25rem;
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25rem;
+}
+
+.axis span {
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+.axis span:first-child {
+    transform: none;
+}
+
+.axis span:last-child {
+    transform: translateX(-100%);
+}
+
+.details summary {
+    width: fit-content;
+    min-height: 26px;
+    color: #000080;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.details p {
+    margin: 3px 0 0 12px;
+}
+
+.prices,
+.schedule {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.prices {
+    border-spacing: 0;
+    background: #fff;
+    font-size: 0.8125rem;
+}
+
+.prices caption {
+    padding: 3px;
+    background: #fff;
+    text-align: left;
+    font-size: 0.75rem;
+}
+
+.prices :is(th, td) {
+    padding: 3px 1px;
+    font-weight: normal;
+}
+
+.prices :is(thead, tr:nth-child(even)) {
+    background: #eff2f5;
+}
+
+.planner {
+    min-width: 0;
+}
+
+.planLayout,
+.readout {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.schedule {
+    border-spacing: 3px;
+}
+
+.schedule th {
+    font-size: 0.75rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.schedule td {
+    padding: 0;
+}
+
+.slot,
+.actions button {
+    min-height: 44px;
+    color: #111;
+    background: #d4d0c8;
+    border: 0;
+    box-shadow: inset 1px 1px #fff, inset -1px -1px #454545, inset -2px -2px #808080;
+    text-align: center;
+    font: inherit;
+    cursor: pointer;
+}
+
+.slot {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 3px 1px;
+    line-height: 1.25;
+}
+
+.slot[aria-pressed="true"] {
+    color: #123b25;
+    background: #dcebdc;
+    box-shadow: inset 1px 1px #405d45, inset -1px -1px #f4fff5, inset 2px 2px #779681;
+    font-weight: bold;
+}
+
+.slot[aria-pressed="true"]::before {
+    content: "✓ ";
+}
+
+.schedulerMark {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    padding: 0 2px;
+    color: #fff;
+    background: #344a81;
+    font-size: 0.6875rem;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.actions button {
+    padding: 5px 9px;
+    font-weight: bold;
+}
+
+.actions button:active {
+    box-shadow: inset 1px 1px #454545, inset -1px -1px #fff;
+}
+
+.actions button:disabled {
+    color: #555;
+    cursor: default;
+}
+
+.challenge :is(button, summary, a):focus-visible {
+    outline: 2px solid #000080;
+    outline-offset: 1px;
+}
+
+.result {
+    padding: 5px 7px 6px;
+    color: #123722;
+    background: #e6eddc;
+    box-shadow: inset 1px 1px #6c796a, inset -1px -1px #fff;
+}
+
+.resultStatus {
+    font-weight: bold;
+}
+
+.resultStatus[data-ready="false"] {
+    color: #752f18;
+}
+
+.result dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 4px 0 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.result dt {
+    font-size: 0.75rem;
+}
+
+.result dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: bold;
+}
+
+.comparison p {
+    margin-top: 3px;
+}
+
+.source {
+    font-size: 0.8125rem;
+}
+
+.source a {
+    color: #000080;
+    text-decoration: underline;
+}
+
+@media (pointer: fine) {
+    @container (min-width: 500px) {
+        .planLayout {
+            grid-template-columns: minmax(0, 1fr) minmax(180px, 35%);
+            align-items: start;
+        }
+
+        .slot,
+        .actions button {
+            min-height: 34px;
+        }
+
+        .result dl {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 3px;
+        }
+
+        .result dl > div {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .actions button:first-child {
+            flex-basis: 100%;
+        }
+    }
+}

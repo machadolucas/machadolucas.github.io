@@ -4,8 +4,10 @@ import "@react95/core/GlobalStyle";
 import "@react95/core/themes/win95.css";
 import "./desktop.css";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Checkbox } from "@react95/core/Checkbox";
+import { Dropdown } from "@react95/core/Dropdown";
 import { RadioButton } from "@react95/core/RadioButton";
 import { FileText } from "@react95/icons/FileText";
 import { Shdocvw257 } from "@react95/icons/Shdocvw257";
@@ -20,7 +22,7 @@ import {
   type Program,
 } from "@/components/desktop/programs";
 import type { AppInfo, Article } from "@/components/desktop/types";
-import StarfieldScreensaver from "@/components/screensaver/StarfieldScreensaver";
+import DesktopScreensaver from "@/components/screensaver/DesktopScreensaver";
 import { useDisplayPreferences } from "@/components/desktop/useDisplayPreferences";
 
 const About = dynamic(() => import("@/components/windows/AboutWindow"));
@@ -38,6 +40,16 @@ const Reader = dynamic(
 );
 const Game = dynamic(() => import("@/components/windows/LineScrollerWindow"));
 const Find = dynamic(() => import("@/components/windows/FindWindow"));
+const RecycleBin = dynamic(
+  () => import("@/components/windows/RecycleBinWindow"),
+);
+const Briefcase = dynamic(() => import("@/components/windows/BriefcaseWindow"));
+const ControlPanel = dynamic(
+  () => import("@/components/windows/ControlPanelWindow"),
+);
+const PowerManagement = dynamic(
+  () => import("@/components/windows/PowerManagementWindow"),
+);
 
 type Task = {
   id: string;
@@ -125,10 +137,10 @@ export default function Home() {
     }
   }
   useEffect(() => {
-    if (new URLSearchParams(location.search).get("app") !== "line-scroller")
-      return;
+    const app = new URLSearchParams(location.search).get("app");
+    if (!app || !Object.hasOwn(programs, app)) return;
     const frame = requestAnimationFrame(() =>
-      raise("line-scroller", programs["line-scroller"]),
+      raise(app, programs[app as Program]),
     );
     return () => cancelAnimationFrame(frame);
   }, [raise]);
@@ -178,6 +190,14 @@ export default function Home() {
         return <Game active={front?.id === task.id && !standby} />;
       case "find":
         return <Find onOpen={openArticle} />;
+      case "recycle-bin":
+        return <RecycleBin onOpen={openArticle} />;
+      case "briefcase":
+        return <Briefcase />;
+      case "control-panel":
+        return <ControlPanel onOpen={launch} />;
+      case "power-management":
+        return <PowerManagement />;
       case "display":
         return (
           <div className="settings-panel">
@@ -185,23 +205,49 @@ export default function Home() {
               <legend>Desktop sounds</legend>
               <Checkbox
                 checked={preferences.sound}
-                onChange={(e) => preferences.save("sound", e.currentTarget.checked)}
+                onChange={(e) =>
+                  preferences.save("sound", e.currentTarget.checked)
+                }
               >
                 Play system sounds
               </Checkbox>
             </fieldset>
             <fieldset>
               <legend>Screen saver</legend>
+              <label htmlFor="screen-saver-style">Animation</label>
+              <Dropdown
+                id="screen-saver-style"
+                options={["Starfield", "3D Maze"]}
+                value={preferences.saverStyle}
+                onChange={(event) =>
+                  preferences.setSaverStyle(
+                    event.currentTarget.value === "3D Maze"
+                      ? "3D Maze"
+                      : "Starfield",
+                  )
+                }
+              />
               <Checkbox
                 checked={preferences.saver}
-                onChange={(e) => preferences.save("saver", e.currentTarget.checked)}
+                onChange={(e) =>
+                  preferences.save("saver", e.currentTarget.checked)
+                }
               >
-                Starfield after 5 minutes idle
+                {`${preferences.saverStyle} after 5 minutes idle`}
               </Checkbox>
               <p>Paused while a window is open.</p>
               <button className="win-button" onClick={() => setStandby(true)}>
                 Preview
               </button>
+              {preferences.saverStyle === "3D Maze" && (
+                <Link
+                  className="win-button ml-2"
+                  href="/responsive/projects/virtual-home"
+                  prefetch={false}
+                >
+                  About Virtual Home
+                </Link>
+              )}
             </fieldset>
             <button
               className="win-button self-end"
@@ -350,9 +396,10 @@ export default function Home() {
           }
         }}
       />
-      <StarfieldScreensaver
+      <DesktopScreensaver
         enabled={preferences.saver && !front}
         active={standby}
+        style={preferences.saverStyle}
         onChange={setStandby}
       />
     </main>

@@ -26,6 +26,7 @@ jobs:
         with:
           cache: true
       - run: pnpm install --frozen-lockfile
+      - run: pnpm test
       - run: pnpm run build
       - run: touch out/.nojekyll
       - run: cp public/CNAME out/CNAME

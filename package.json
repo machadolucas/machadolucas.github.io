@@ -9,7 +9,8 @@
     "prebuild": "node scripts/generate-projects.cjs",
     "build": "next build",
     "start": "node scripts/preview.mjs",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test"
   },
   "dependencies": {
     "@react95/core": "10.4.8",

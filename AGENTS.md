@@ -8,7 +8,7 @@ Lucas Machado’s personal site is a Next.js App Router static export on GitHub 
 
 Use the Node and pnpm versions pinned by the repository and Pages workflow. Install with
 `pnpm install --frozen-lockfile`, and run `pnpm dev` for the development server on port 3666.
-Run `pnpm lint` and `pnpm build` before handing off changes. The build type-checks and exports
+Run `pnpm test`, `pnpm lint`, and `pnpm build` before handing off changes. The build type-checks and exports
 the full site to `out/`. Use `pnpm start` after building to preview the export.
 
 Keep runtime data and interaction on the client. A dynamic content route must enumerate its

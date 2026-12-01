@@ -21,6 +21,8 @@ My first attempts were the usual pile of YAML and Jinja automations: find the ch
 
 So I stopped patching automations and split the problem into two clean questions, each as its own Home Assistant integration: **how much** does a load need to run today, and **when** should that run happen?
 
+Try planning one night yourself in [Power Management](/?app=power-management). The desktop challenge uses an illustrative winter price curve and a simulated tank with a 07:00 deadline.
+
 ### **Load Scheduler — deciding _when_**
 
 [ha-load-scheduler](https://github.com/machadolucas/ha-load-scheduler) is the part that owns the calendar. You point it at a price-forecast sensor (the buy price, and optionally a sell price and a solar-production forecast), then describe each load:
