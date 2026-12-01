@@ -6,6 +6,7 @@ import { programs, type Program } from "./programs";
 import type { AppInfo } from "./types";
 
 type Item = { program: Program } | { label: string; entries: Item[] };
+const submenuDelayMs = 300;
 const items: Item[] = [
   {
     label: "Programs",
@@ -62,18 +63,32 @@ export default function DesktopTaskbar({
   const [path, setPath] = useState<number[] | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const start = useRef<HTMLButtonElement>(null);
+  const hoverTimer = useRef<number | null>(null);
+  const isOpen = path !== null;
+
+  function cancelHover() {
+    if (hoverTimer.current !== null) {
+      window.clearTimeout(hoverTimer.current);
+      hoverTimer.current = null;
+    }
+  }
+
   useEffect(() => {
-    if (!path) return;
+    if (!isOpen) return;
     const dismiss = (event: PointerEvent | FocusEvent) => {
-      if (!root.current?.contains(event.target as Node)) setPath(null);
+      if (!root.current?.contains(event.target as Node)) {
+        cancelHover();
+        setPath(null);
+      }
     };
     document.addEventListener("pointerdown", dismiss);
     document.addEventListener("focusin", dismiss);
     return () => {
+      cancelHover();
       document.removeEventListener("pointerdown", dismiss);
       document.removeEventListener("focusin", dismiss);
     };
-  }, [path]);
+  }, [isOpen]);
   function focusItem(level: number, index = 0) {
     requestAnimationFrame(() =>
       root.current
@@ -103,11 +118,14 @@ export default function DesktopTaskbar({
       const index = Number(current.dataset.index);
       const dir =
         event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
-      if (dir)
+      if (dir) {
+        setPath(path?.slice(0, level) ?? null);
         focusItem(level, (index + dir + entries.length) % entries.length);
-      else if (event.key === "Home" || event.key === "End")
+      } else if (event.key === "Home" || event.key === "End") {
+        setPath(path?.slice(0, level) ?? null);
         focusItem(level, event.key === "Home" ? 0 : entries.length - 1);
-      else if (event.key === "Escape" || event.key === "ArrowLeft") back(level);
+      } else if (event.key === "Escape" || event.key === "ArrowLeft")
+        back(level);
       else if (
         event.key === "ArrowRight" &&
         entries[index] &&
@@ -145,6 +163,24 @@ export default function DesktopTaskbar({
                 data-index={index}
                 aria-haspopup={branch ? "menu" : undefined}
                 aria-expanded={branch ? expanded : undefined}
+                onPointerMove={(event) => {
+                  if (event.pointerType !== "mouse" || event.buttons || !path)
+                    return;
+                  event.currentTarget.focus({ preventScroll: true });
+                  if (
+                    hoverTimer.current !== null ||
+                    expanded ||
+                    (!branch && path.length === level)
+                  )
+                    return;
+                  const parent = path.slice(0, level);
+                  hoverTimer.current = window.setTimeout(() => {
+                    hoverTimer.current = null;
+                    if (branch) show([...parent, index]);
+                    else setPath(parent);
+                  }, submenuDelayMs);
+                }}
+                onPointerLeave={cancelHover}
                 onClick={() => {
                   if (branch) show([...(path ?? []).slice(0, level), index]);
                   else {
@@ -166,7 +202,12 @@ export default function DesktopTaskbar({
   }
   return (
     <footer className="desktop-taskbar">
-      <div ref={root} className="start-area">
+      <div
+        ref={root}
+        className="start-area"
+        onKeyDownCapture={cancelHover}
+        onPointerDownCapture={cancelHover}
+      >
         <button
           ref={start}
           className="win-button start-button"
