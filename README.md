@@ -37,7 +37,7 @@ before starting the preview, or use `PORT=3667 pnpm start`.
 |---|---|
 | `pnpm dev` | Generate content and start the development server |
 | `pnpm lint` | Run ESLint with the Next.js flat configuration |
-| `pnpm test` | Check the power scheduler’s energy, cost, deadline, and thermostat calculations |
+| `pnpm test` | Check the power scheduler model and Line Scroller obstacle placement and collisions |
 | `pnpm build` | Generate content, check types, and export the static site to `out/` |
 | `pnpm start` | Serve the built export over loopback |
 | `.claude/skills/create-post/validate-content.sh` | Check content without regenerating the manifests |
