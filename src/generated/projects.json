@@ -110,7 +110,7 @@
         "Fun"
       ],
       "fileName": "K-means simulator.md",
-      "contentHtml": "<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"http://machadolucas.github.io/kmeans\" title=\"Click to access K-means code\">K-means simulator</a> is a simulator of the K-means algorithm. It provides a visualisation of clustering behaviour in a bi-dimensional problem.</p>\n<p><img src=\"/projects/kmeans.jpg\" alt=\"K-means simulator\"></p>\n<p>Click <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"http://machadolucas.github.io/kmeans\">here</a> to experiment with the K-means simulator online.</p>\n",
+      "contentHtml": "<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://www.machadolucas.me/kmeans/\">K-means simulator</a> visualizes how K-means groups points in two dimensions.</p>\n<p><img src=\"/projects/kmeans.jpg\" alt=\"K-means simulator\"></p>\n<p><a target=\"_blank\" rel=\"noreferrer noopener\" href=\"https://www.machadolucas.me/kmeans/\">Open the original simulator</a> or try <a target=\"_blank\" rel=\"noreferrer noopener\" href=\"/?app=paint\">Cluster Brush in Paint</a> to spray your own points, step through the clusters, and set the result as your desktop wallpaper.</p>\n",
       "sourceFile": "08-kmeans.md"
     },
     {

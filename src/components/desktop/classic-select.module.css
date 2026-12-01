@@ -1,0 +1,46 @@
+.field {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+}
+.field select {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 26px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #111, inset -2px -2px #dfdfdf;
+  background: white;
+  color: #080808;
+  padding: 3px 23px 3px 6px;
+  font: inherit;
+}
+.field::before, .field::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.field::before {
+  inset: 3px 3px 3px auto;
+  width: 16px;
+  background: var(--material);
+  box-shadow: var(--raised);
+}
+.field::after {
+  top: 50%;
+  right: 7px;
+  border: solid transparent;
+  border-width: 5px 4px 0;
+  border-top-color: black;
+  transform: translateY(-50%);
+}
+.field select:focus-visible { outline: 1px dotted navy; outline-offset: -4px; }
+@media (pointer: coarse) {
+  .field select { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  .field::before, .field::after { display: none; }
+  .field select { appearance: auto; border: 1px solid ButtonText; }
+}

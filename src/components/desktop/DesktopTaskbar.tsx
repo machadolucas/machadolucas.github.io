@@ -16,9 +16,12 @@ const items: Item[] = [
         entries: [
           { label: "Games", entries: [{ program: "line-scroller" }] },
           { program: "favorite-songs" },
+          { program: "paint" },
+          { program: "hyperterminal" },
         ],
       },
       { program: "briefcase" },
+      { program: "team-wizard" },
     ],
   },
   { program: "about" },

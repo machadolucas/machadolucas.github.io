@@ -1,0 +1,225 @@
+.terminal {
+    display: grid;
+    container-type: inline-size;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    box-sizing: border-box;
+    color: #141414;
+    font-size: .875rem;
+    line-height: 1.4;
+}
+
+.toolbar,
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+
+.toolbar {
+    padding: 4px;
+    border-block-start: 1px solid #fff;
+    border-block-end: 1px solid #888;
+}
+
+.toolbar span {
+    margin-inline-start: auto;
+    color: #373737;
+    font-size: .75rem;
+}
+
+.terminal button {
+    padding: 4px 8px;
+    min-height: 44px;
+    border: 0;
+    background: #d4d0c8;
+    color: #111;
+    box-shadow: inset 1px 1px #fff, inset -1px -1px #404040, inset -2px -2px #808080;
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+}
+
+.terminal button:active {
+    box-shadow: inset 1px 1px #404040, inset -1px -1px #fff;
+}
+
+.terminal button:disabled {
+    color: #575757;
+    cursor: default;
+}
+
+.terminal :is(button, a, .log):focus-visible {
+    outline: 2px solid #000080;
+    outline-offset: 1px;
+}
+
+.workspace {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.workspace :is(.monitor, .registers) {
+    min-width: 0;
+    align-self: start;
+    padding: 6px;
+    background: #e4e5e2;
+    box-shadow: inset 1px 1px #777, inset -1px -1px #fff;
+}
+
+.workspace h2 {
+    margin: 0 0 4px;
+    color: #000080;
+    font-size: .875rem;
+    font-weight: bold;
+}
+
+.capture {
+    margin: 0;
+}
+
+.captureImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #222825;
+    box-shadow: 1px 1px #fff, -1px -1px #555;
+}
+
+.capture figcaption {
+    margin-top: 5px;
+    color: #2f342e;
+    font-size: .8125rem;
+}
+
+.ocr {
+    margin: 3px 0 6px;
+    color: #000080;
+    font-weight: bold;
+}
+
+.actions button {
+    min-width: 54px;
+}
+
+.readout {
+    padding: 5px 6px;
+    color: #1d3826;
+    background: #e6eddc;
+    box-shadow: inset 1px 1px #69786a, inset -1px -1px #fff;
+}
+
+.readout dl {
+    display: grid;
+    gap: 3px;
+    margin: 0;
+}
+
+.readout dl div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 5px;
+}
+
+.readout dt {
+    font-size: .8125rem;
+}
+
+.readout dd {
+    margin: 0;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.difference {
+    margin-top: 5px;
+}
+
+.difference[data-diverged="true"] {
+    color: #792d19;
+    font-weight: bold;
+}
+
+.reference {
+    margin-top: 5px;
+    font-size: .8125rem;
+}
+
+.log {
+    min-width: 0;
+    min-height: 87px;
+    max-height: 116px;
+    overflow: auto;
+    padding: 6px;
+    background: #172019;
+    color: #d5f3d9;
+    font: .78rem/1.45 ui-monospace, Menlo, Consolas, monospace;
+    box-shadow: inset 1px 1px #0e100e, inset -1px -1px #fff;
+    overflow-wrap: anywhere;
+}
+
+.log ol {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.log b {
+    color: #ddedb3;
+}
+
+.log [data-channel="RX"] {
+    color: #b7efce;
+}
+
+.log [data-channel="Pipeline"] {
+    color: #d8d0fc;
+}
+
+.sources {
+    font-size: .8125rem;
+}
+
+.sources a {
+    color: #000080;
+    text-decoration: underline;
+}
+
+.status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 6px;
+    padding: 3px 5px;
+    box-shadow: inset 1px 1px #888, inset -1px -1px #fff;
+    font-size: .75rem;
+}
+
+@media (pointer: fine) {
+    @container (min-width: 510px) {
+        .workspace {
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        }
+
+        .terminal button {
+            min-height: 34px;
+        }
+
+        .captureImage {
+            max-height: 125px;
+        }
+
+        .log {
+            max-height: 94px;
+        }
+    }
+}

@@ -50,6 +50,13 @@ const ControlPanel = dynamic(
 const PowerManagement = dynamic(
   () => import("@/components/windows/PowerManagementWindow"),
 );
+const Paint = dynamic(() => import("@/components/windows/ClusterBrushWindow"));
+const TeamWizard = dynamic(
+  () => import("@/components/windows/TeamWizardWindow"),
+);
+const HyperTerminal = dynamic(
+  () => import("@/components/windows/WaterMeterTerminalWindow"),
+);
 
 type Task = {
   id: string;
@@ -165,7 +172,7 @@ export default function Home() {
           />
         );
       case "experience":
-        return <Professional />;
+        return <Professional onOpenProgram={launch} />;
       case "projects":
         return (
           <Projects
@@ -198,9 +205,37 @@ export default function Home() {
         return <ControlPanel onOpen={launch} />;
       case "power-management":
         return <PowerManagement />;
+      case "paint":
+        return <Paint onSetWallpaper={preferences.setWallpaper} />;
+      case "team-wizard":
+        return <TeamWizard />;
+      case "hyperterminal":
+        return <HyperTerminal />;
       case "display":
         return (
           <div className="settings-panel">
+            <fieldset>
+              <legend>Wallpaper</legend>
+              <p>
+                {preferences.wallpaper ? "Cluster Brush painting" : "Tampere"}
+              </p>
+              <button
+                type="button"
+                className="win-button"
+                onClick={() => launch("paint")}
+              >
+                Open Paint
+              </button>
+              {preferences.wallpaper && (
+                <button
+                  type="button"
+                  className="win-button ml-2"
+                  onClick={() => preferences.setWallpaper(null)}
+                >
+                  Restore Tampere wallpaper
+                </button>
+              )}
+            </fieldset>
             <fieldset>
               <legend>Desktop sounds</legend>
               <Checkbox
@@ -318,6 +353,12 @@ export default function Home() {
     <main className="desktop-shell">
       <div
         className="desktop-workarea desktop-wallpaper"
+        data-wallpaper={preferences.wallpaper ? "cluster-brush" : "tampere"}
+        style={
+          preferences.wallpaper
+            ? { backgroundImage: `url("${preferences.wallpaper}")` }
+            : undefined
+        }
         ref={workspace}
         onPointerDown={(e) => {
           if (e.target === e.currentTarget) setSelected("");

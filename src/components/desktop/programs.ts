@@ -1,4 +1,7 @@
 import { Computer3 } from "@react95/icons/Computer3";
+import { Conflnk102 } from "@react95/icons/Conflnk102";
+import { Hypertrm100 } from "@react95/icons/Hypertrm100";
+import { Mspaint } from "@react95/icons/Mspaint";
 import { Desk100 } from "@react95/icons/Desk100";
 import { FolderSettings } from "@react95/icons/FolderSettings";
 import { Main600 } from "@react95/icons/Main600";
@@ -63,11 +66,32 @@ export const programs = {
     height: 600,
     web: "/responsive/projects/line-scroller",
   },
+  paint: {
+    title: "Paint",
+    icon: Mspaint,
+    width: 680,
+    height: 545,
+    web: "/responsive/projects/k-means-simulator",
+  },
+  "team-wizard": {
+    title: "New Team Wizard",
+    icon: Conflnk102,
+    width: 740,
+    height: 575,
+    web: "/responsive/professional#publications",
+  },
+  hyperterminal: {
+    title: "HyperTerminal",
+    icon: Hypertrm100,
+    width: 690,
+    height: 560,
+    web: "/responsive/home-automation/water-meter-ocr",
+  },
   display: {
     title: "Display Properties",
     icon: Desk100,
     width: 365,
-    height: 342,
+    height: 430,
     resizable: false,
   },
   "recycle-bin": {

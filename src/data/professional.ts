@@ -1,3 +1,5 @@
+import type { Program } from "@/components/desktop/programs";
+
 export type Role = {
     title: string;
     period: string;
@@ -28,6 +30,7 @@ export type Publication = {
     href?: string;
     pdf?: string;
     code?: string;
+    demo?: { program: Program; label: string };
 };
 
 export type EducationEntry = {
@@ -332,6 +335,7 @@ export const publications: Publication[] = [
         href: "https://doi.org/10.1145/3350546.3352533",
         pdf: "/publications/Web_Intelligence_conference_19.pdf",
         code: "https://github.com/machadolucas/Team-Recommender",
+        demo: { program: "team-wizard", label: "Try the New Team Wizard" },
     },
     {
         title: "The Potentials of Tangible Technologies for Learning Linear Equations",

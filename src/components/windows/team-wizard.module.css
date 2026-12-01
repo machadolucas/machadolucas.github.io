@@ -1,0 +1,284 @@
+.wizard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100%;
+  color: #141414;
+}
+
+.heading {
+  padding: 8px 12px 9px;
+  color: #fff;
+  background: #000080;
+  border-bottom: 1px solid #fff;
+}
+
+.heading p {
+  margin: 0 0 3px;
+  font-size: 11px;
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.heading h2:focus-visible {
+  outline: 1px dotted #fff;
+  outline-offset: 3px;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 10px 12px;
+}
+
+.content p {
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+
+.briefs,
+.results {
+  display: grid;
+  gap: 8px;
+  margin-block: 9px;
+}
+
+.brief,
+.swap {
+  min-width: 0;
+  margin: 0;
+  padding: 6px 8px 8px;
+  border: 1px solid #777;
+  box-shadow: 1px 1px #fff;
+}
+
+.brief legend,
+.swap legend {
+  padding-inline: 3px;
+  font-weight: 700;
+}
+
+.brief ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  list-style: square;
+}
+
+.assignmentIntro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  margin-block-end: 8px;
+}
+
+.assignmentIntro p {
+  flex: 1 1 210px;
+  margin: 0;
+}
+
+.seats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding: 3px 5px;
+  box-shadow: var(--sunken);
+  font-size: 12px;
+}
+
+.seats strong {
+  margin-inline-start: 3px;
+  white-space: nowrap;
+}
+
+.roster {
+  margin: 7px 0 0;
+  padding: 3px;
+  list-style: none;
+  background: #fff;
+  box-shadow: var(--sunken);
+}
+
+.applicant {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 8px;
+  padding: 6px;
+}
+
+.applicant:nth-child(odd) {
+  background: #f0f0f0;
+}
+
+.applicant p {
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+.applicant p span {
+  color: #00005c;
+}
+
+.select {
+  width: min(100%, 186px);
+  min-width: 0;
+}
+
+.method summary:focus-visible,
+.method a:focus-visible {
+  outline: 2px solid #000080;
+  outline-offset: 2px;
+}
+
+.swap {
+  margin-block-start: 8px;
+  background: #e4e6ed;
+}
+
+.swap label {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.swap p {
+  margin: 5px 0;
+}
+
+.swapActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.summary {
+  padding: 7px 8px;
+  background: #e1e4ef;
+  box-shadow: var(--sunken);
+}
+
+.result {
+  min-width: 0;
+  padding: 7px;
+  background: #f8f8f8;
+  box-shadow: var(--sunken);
+}
+
+.result h3,
+.teamResult h4 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.result h3 {
+  font-size: 16px;
+}
+
+.result .totals {
+  margin: 4px 0 8px;
+}
+
+.teamResult {
+  border-top: 1px solid #9a9a9a;
+  padding-top: 5px;
+  margin-top: 5px;
+}
+
+.teamResult p {
+  margin: 2px 0 5px;
+}
+
+.skillResults,
+.members {
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.skillResults li,
+.members li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 6px;
+  padding: 1px 3px;
+  line-height: 1.3;
+}
+
+.skillResults li:nth-child(odd),
+.members li:nth-child(odd) {
+  background: #e9e9e9;
+}
+
+.skillResults li span:last-child,
+.members small,
+.fit {
+  color: #35403c;
+  font-size: 11px;
+}
+
+.skillResults li span.missing {
+  color: #901c24;
+  font-weight: 700;
+}
+
+.method summary {
+  width: fit-content;
+  margin: 0 0 5px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.method a {
+  display: inline-block;
+  margin-inline-end: 8px;
+  color: #000080;
+  text-decoration: underline;
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px 8px;
+  background: var(--material, #c0c0c0);
+  border-top: 1px solid #fff;
+}
+
+.footer span {
+  margin-inline-end: auto;
+  font-size: 12px;
+}
+
+.footer button,
+.assignmentIntro button,
+.swap button {
+  min-height: 31px;
+}
+
+@container (min-width: 530px) {
+  .briefs,
+  .results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (pointer: coarse) {
+  .footer button,
+  .assignmentIntro button,
+  .swap button {
+    min-height: 44px;
+  }
+}

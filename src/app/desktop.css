@@ -29,6 +29,10 @@
 .desktop-wallpaper {
   background: #008080 url("/tampere.png") center / cover no-repeat;
 }
+.desktop-wallpaper[data-wallpaper="cluster-brush"] {
+  background-color: white;
+  background-size: contain;
+}
 .desktop-shortcuts {
   display: grid;
   grid-template-columns: repeat(2, 80px);

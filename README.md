@@ -18,6 +18,11 @@ Lucas Machado’s personal website at [www.machadolucas.me](https://www.machadol
   download with the storage budget of a formatted 1.44 MB floppy.
 - **3D Maze** is in Start → Display Properties (`/?app=display`). Choose the animation and
   select Preview to tour the public synthetic house from Virtual Home. The choice also applies to Stand by.
+- **Paint** (`/?app=paint`) and **HyperTerminal** (`/?app=hyperterminal`) are in Programs →
+  Accessories. Paint runs K-means on the dots you draw and can set the result as wallpaper.
+  HyperTerminal lets you judge simulated water-meter readings and compare them with the OCR pipeline.
+- **New Team Wizard** (`/?app=team-wizard`) is in Programs. Build two teams from eight
+  fictional applicants and compare skill coverage and first-choice placements with the research prototype.
 
 ## Development
 
@@ -37,7 +42,7 @@ before starting the preview, or use `PORT=3667 pnpm start`.
 |---|---|
 | `pnpm dev` | Generate content and start the development server |
 | `pnpm lint` | Run ESLint with the Next.js flat configuration |
-| `pnpm test` | Check the power scheduler model and Line Scroller obstacle placement and collisions |
+| `pnpm test` | Run the desktop demos’ model and regression tests |
 | `pnpm build` | Generate content, check types, and export the static site to `out/` |
 | `pnpm start` | Serve the built export over loopback |
 | `.claude/skills/create-post/validate-content.sh` | Check content without regenerating the manifests |

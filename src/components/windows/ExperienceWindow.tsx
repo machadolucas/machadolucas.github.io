@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Frame, Tab, Tabs } from "@react95/core";
 import type { PropsWithChildren } from "react";
+import type { Program } from "../desktop/programs";
 import useReact95TabPanelLayout from "@/hooks/useReact95TabPanelLayout";
 import {
     education,
@@ -24,7 +25,7 @@ const ScrollableTabPanel = ({ children }: PropsWithChildren) => {
     );
 };
 
-const ExperienceWindow = () => (
+const ExperienceWindow = ({ onOpenProgram }: { onOpenProgram: (program: Program) => void }) => (
     <div className="grid grid-rows-[auto_auto_minmax(0,1fr)] overflow-hidden p-1">
         <div className="flex justify-end px-3 py-2">
             <a
@@ -250,6 +251,11 @@ const ExperienceWindow = () => (
                                             Source code
                                         </a>
                                     ) : null}
+                                    {publication.demo && (
+                                        <button className="win-button" onClick={() => publication.demo && onOpenProgram(publication.demo.program)}>
+                                            {publication.demo.label}
+                                        </button>
+                                    )}
                                 </div>
                             </Frame>
                         ))}

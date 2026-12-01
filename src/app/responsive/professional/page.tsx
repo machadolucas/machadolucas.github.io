@@ -176,7 +176,7 @@ export default function ProfessionalResponsivePage() {
                     </div>
                 </section>
 
-                <section className="space-y-6">
+                <section id="publications" className="space-y-6">
                     <div>
                         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Publications</p>
                         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">Selected research</h2>
@@ -236,6 +236,11 @@ export default function ProfessionalResponsivePage() {
                                             Source code
                                         </Link>
                                     ) : null}
+                                    {publication.demo && (
+                                        <Link href={`/?app=${publication.demo.program}`} prefetch={false} className={`${styles.screenOnly} underline-offset-4 hover:underline`}>
+                                            {publication.demo.label}
+                                        </Link>
+                                    )}
                                 </div>
                             </article>
                         ))}

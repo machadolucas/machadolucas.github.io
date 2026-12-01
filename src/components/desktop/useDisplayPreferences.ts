@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from "react";
 
 export type SaverStyle = "Starfield" | "3D Maze";
-type Preference = "sound" | "saver" | "saver-style";
+type Preference = "sound" | "saver" | "saver-style" | "wallpaper";
 const changeEvent = "desktop-settings-changed";
-const sessionValues = new Map<Preference, string>();
+const sessionValues = new Map<Preference, string | null>();
 
 function read(name: Preference) {
   if (sessionValues.has(name)) return sessionValues.get(name);
@@ -14,14 +14,22 @@ function read(name: Preference) {
   }
 }
 
-function write(name: Preference, value: string) {
+function write(name: Preference, value: string | null) {
   try {
-    localStorage.setItem("desktop-" + name, value);
+    if (value === null) localStorage.removeItem("desktop-" + name);
+    else localStorage.setItem("desktop-" + name, value);
     sessionValues.delete(name);
   } catch {
     sessionValues.set(name, value);
   }
   window.dispatchEvent(new Event(changeEvent));
+}
+
+function readWallpaper() {
+  const image = read("wallpaper");
+  return image && /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(image)
+    ? image
+    : null;
 }
 
 function subscribe(notify: () => void) {
@@ -49,10 +57,13 @@ export function useDisplayPreferences() {
     () => (read("saver-style") === "3D Maze" ? "3D Maze" : "Starfield"),
     () => "Starfield",
   );
+  const wallpaper = useSyncExternalStore(subscribe, readWallpaper, () => null);
   return {
     sound,
     saver,
     saverStyle,
+    wallpaper,
+    setWallpaper: (image: string | null) => write("wallpaper", image),
     save: (name: "sound" | "saver", enabled: boolean) =>
       write(name, enabled ? "on" : "off"),
     setSaverStyle: (style: SaverStyle) => write("saver-style", style),

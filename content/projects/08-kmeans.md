@@ -8,8 +8,8 @@ tags:
   - Fun
 ---
 
-[K-means simulator](http://machadolucas.github.io/kmeans "Click to access K-means code") is a simulator of the K-means algorithm. It provides a visualisation of clustering behaviour in a bi-dimensional problem.
+[K-means simulator](https://www.machadolucas.me/kmeans/) visualizes how K-means groups points in two dimensions.
 
 ![K-means simulator](/projects/kmeans.jpg)
 
-Click [here](http://machadolucas.github.io/kmeans) to experiment with the K-means simulator online.
+[Open the original simulator](https://www.machadolucas.me/kmeans/) or try [Cluster Brush in Paint](/?app=paint) to spray your own points, step through the clusters, and set the result as your desktop wallpaper.
