@@ -2,7 +2,7 @@
   "name": "machadolucas",
   "version": "0.1.1",
   "private": true,
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "predev": "node scripts/generate-projects.cjs",
     "dev": "next dev -p 3666",
@@ -13,21 +13,21 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@react95/core": "10.4.8",
-    "@react95/icons": "2.14.0",
+    "@react95/core": "10.4.11",
+    "@react95/icons": "2.16.0",
     "gray-matter": "4.0.3",
-    "marked": "18.3.0",
-    "next": "16.4.6",
+    "marked": "18.4.4",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
-    "@types/node": "26.6.11",
-    "@types/react": "19.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.3",
     "serve-handler": "6.1.8",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3"
