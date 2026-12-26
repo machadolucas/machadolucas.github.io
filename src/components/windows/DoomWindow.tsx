@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { dosKey } from "./doom/input";
+import { keyboardCodes } from "./doom/input";
 import { startGame } from "./doom/session";
 import type { Phase } from "./doom/session";
 import TouchControls from "./doom/TouchControls";
@@ -59,20 +59,15 @@ function DoomPlayer({ active, retry }: { active: boolean; retry: () => void }) {
   useEffect(() => session.current?.setActive(playing), [playing]);
 
   function keyboard(event: KeyboardEvent<HTMLCanvasElement>) {
-    if (!playing || !dosKey(event.code)) return;
+    if (!playing) return;
     if (event.type === "keyup") {
       session.current?.setKeys(event.code, []);
       return;
     }
-    // Leave browser shortcuts and a keyboard path back to the window frame.
-    if (
-      event.metaKey ||
-      (event.shiftKey && event.code === "Tab") ||
-      ((event.ctrlKey || event.altKey) && /^(Key|Digit)/.test(event.code))
-    )
-      return;
+    const codes = keyboardCodes(event);
+    if (!codes) return;
     event.preventDefault();
-    if (!event.repeat) session.current?.setKeys(event.code, [event.code]);
+    if (!event.repeat) session.current?.setKeys(event.code, codes);
   }
 
   function focusGame() {
@@ -151,10 +146,14 @@ function DoomPlayer({ active, retry }: { active: boolean; retry: () => void }) {
             save.
           </p>
           <dl>
-            <dt>Arrow keys</dt>
-            <dd>Move and turn</dd>
-            <dt>Ctrl / Space</dt>
-            <dd>Fire / open doors</dd>
+            <dt>W / S or ↑ / ↓</dt>
+            <dd>Move forward / back</dd>
+            <dt>A / D or ← / →</dt>
+            <dd>Turn left / right</dd>
+            <dt>K or Ctrl</dt>
+            <dd>Fire</dd>
+            <dt>Space</dt>
+            <dd>Open doors</dd>
             <dt>Shift / Alt</dt>
             <dd>Run / strafe</dd>
             <dt>1–7 / Tab</dt>
@@ -230,7 +229,7 @@ function DoomPlayer({ active, retry }: { active: boolean; retry: () => void }) {
           {sound ? "Mute" : "Enable sound"}
         </button>
         <span className="window-status-bar" id="doom-hint">
-          Esc Menu · Ctrl Fire · Space Use · F2 Save
+          WASD Move · K / Ctrl Fire · Space Use · Esc Menu
         </span>
       </div>
     </div>

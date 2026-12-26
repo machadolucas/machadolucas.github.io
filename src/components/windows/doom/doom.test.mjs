@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { dosKey, gameInput, padDirections } from "./input.ts";
+import { dosKey, gameInput, keyboardCodes, padDirections } from "./input.ts";
 import { gameSaves } from "./saves.ts";
 
 const prefix = "doom-shareware-1.9/";
@@ -81,6 +81,46 @@ test("keyboard codes map to the DOSBox command interface", () => {
   }
   assert.equal(dosKey("F13"), undefined);
   assert.equal(dosKey("Unidentified"), undefined);
+});
+
+test("WASD moves while firing, running or strafing and still types save names", () => {
+  for (const [letter, arrow] of Object.entries({
+    KeyW: "ArrowUp",
+    KeyA: "ArrowLeft",
+    KeyS: "ArrowDown",
+    KeyD: "ArrowRight",
+  })) {
+    assert.deepEqual(keyboardCodes({ code: letter }), [arrow, letter]);
+    assert.deepEqual(keyboardCodes({ code: letter, shiftKey: true }), [arrow, letter]);
+    assert.deepEqual(keyboardCodes({ code: letter, ctrlKey: true }), [arrow]);
+    assert.deepEqual(keyboardCodes({ code: letter, altKey: true }), [arrow]);
+    assert.deepEqual(keyboardCodes({ code: arrow }), [arrow]);
+    assert.equal(keyboardCodes({ code: letter, metaKey: true }), undefined);
+  }
+  assert.deepEqual(keyboardCodes({ code: "KeyK" }), ["ControlLeft", "KeyK"]);
+  assert.equal(keyboardCodes({ code: "KeyR", ctrlKey: true }), undefined);
+  assert.equal(keyboardCodes({ code: "Tab", shiftKey: true }), undefined);
+});
+
+test("fire and movement aliases stay held until the last physical source releases", () => {
+  const events = [];
+  const input = gameInput((key, down) => events.push([key, down]));
+  for (const code of ["KeyK", "ControlLeft", "KeyW", "ArrowUp"]) {
+    input.set(code, keyboardCodes({ code, ctrlKey: code === "KeyW" }));
+  }
+  input.set("ControlLeft", []);
+  input.set("KeyW", []);
+  assert.deepEqual(events, [
+    [341, true],
+    [75, true],
+    [265, true],
+  ]);
+  input.release();
+  assert.deepEqual(events.slice(3), [
+    [341, false],
+    [75, false],
+    [265, false],
+  ]);
 });
 
 test("releasing one input preserves other held keys and clearing releases them once", () => {

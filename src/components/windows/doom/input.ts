@@ -31,6 +31,29 @@ export function dosKey(code: string) {
   return keys[code];
 }
 
+const movement: Record<string, string> = {
+  KeyW: "ArrowUp",
+  KeyA: "ArrowLeft",
+  KeyS: "ArrowDown",
+  KeyD: "ArrowRight",
+};
+
+type KeyPress = Pick<KeyboardEvent, "code" | "ctrlKey" | "altKey" | "metaKey" | "shiftKey">;
+
+export function keyboardCodes({ code, ctrlKey, altKey, metaKey, shiftKey }: KeyPress) {
+  if (!dosKey(code) || metaKey || (shiftKey && code === "Tab")) return;
+  const direction = movement[code];
+  if ((ctrlKey || altKey) && /^(Key|Digit)/.test(code)) {
+    // Allow firing and strafing during movement. Leave other shortcuts alone.
+    return direction ? [direction] : undefined;
+  }
+  // DOOM reads the direction during play and the letter in save names.
+  // Only the physical keyboard gets aliases, never the on-screen keyboard.
+  if (direction) return [direction, code];
+  if (code === "KeyK") return ["ControlLeft", code];
+  return [code];
+}
+
 // One finger can slide diagonally on the pad while another holds Fire.
 // Releasing either pointer must not release another source's held keys.
 export function gameInput(send: (key: number, down: boolean) => void) {
