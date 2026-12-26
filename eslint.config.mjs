@@ -12,6 +12,7 @@ const eslintConfig = [
       "node_modules/**",
       ".next/**",
       "out/**",
+      "public/doom/runtime/**",
       "build/**",
       "next-env.d.ts",
     ],

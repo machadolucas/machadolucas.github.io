@@ -39,6 +39,7 @@ const Reader = dynamic(
   () => import("@/components/windows/ExplorerDetailModal"),
 );
 const Game = dynamic(() => import("@/components/windows/LineScrollerWindow"));
+const Doom = dynamic(() => import("@/components/windows/DoomWindow"));
 const Find = dynamic(() => import("@/components/windows/FindWindow"));
 const RecycleBin = dynamic(
   () => import("@/components/windows/RecycleBinWindow"),
@@ -195,6 +196,8 @@ export default function Home() {
         return <Songs />;
       case "line-scroller":
         return <Game active={front?.id === task.id && !standby} />;
+      case "doom":
+        return <Doom active={front?.id === task.id && !standby} />;
       case "find":
         return <Find onOpen={openArticle} />;
       case "recycle-bin":

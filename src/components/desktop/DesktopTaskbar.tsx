@@ -14,7 +14,10 @@ const items: Item[] = [
       {
         label: "Accessories",
         entries: [
-          { label: "Games", entries: [{ program: "line-scroller" }] },
+          {
+            label: "Games",
+            entries: [{ program: "line-scroller" }, { program: "doom" }],
+          },
           { program: "favorite-songs" },
           { program: "paint" },
           { program: "hyperterminal" },

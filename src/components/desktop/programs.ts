@@ -15,6 +15,7 @@ import { Progman24 } from "@react95/icons/Progman24";
 import { Wab321016 } from "@react95/icons/Wab321016";
 import { Wmsui323926 } from "@react95/icons/Wmsui323926";
 import type { AppInfo } from "./types";
+import DoomIcon from "./DoomIcon";
 
 export const programs = {
   about: {
@@ -65,6 +66,12 @@ export const programs = {
     width: 565,
     height: 600,
     web: "/responsive/projects/line-scroller",
+  },
+  doom: {
+    title: "DOOM",
+    icon: DoomIcon,
+    width: 650,
+    height: 542,
   },
   paint: {
     title: "Paint",
@@ -144,4 +151,5 @@ export const shortcuts = [
   "home-automation",
   "recycle-bin",
   "briefcase",
+  "doom",
 ] as const;

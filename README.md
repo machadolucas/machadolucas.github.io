@@ -10,6 +10,11 @@ Lucas Machado’s personal website at [www.machadolucas.me](https://www.machadol
   professional page.
 - **Line Scroller** launches from the desktop or `/?app=line-scroller`. Press P to play or
   pause, R to restart, and Left or Right to dodge obstacles. The window also offers touch controls.
+- **DOOM** launches the original DOS shareware episode from the Doomguy shortcut, Start →
+  Programs → Accessories → Games, or [`/?app=doom`](https://www.machadolucas.me/?app=doom).
+  Press Esc for the menu, use arrows to move, Ctrl to fire and Space to open doors.
+  Touch controls include a **Keys** panel for weapons, save names and confirmations.
+  F2 and F3 save and load in the current browser. Clearing site data removes those saves.
 - **Recycle Bin** (`/?app=recycle-bin`) holds discarded engineering ideas. Select a file to
   read the evidence and open its original project.
 - **Power Management** (`/?app=power-management`) opens from Start → Control Panel. Schedule
@@ -37,6 +42,11 @@ pnpm dev
 Open [localhost:3666](http://localhost:3666). For a production preview, run `pnpm build` and
 `pnpm start`, then open [127.0.0.1:3666](http://127.0.0.1:3666). Stop the development server
 before starting the preview, or use `PORT=3667 pnpm start`.
+
+The dev and build scripts copy the pinned DOSBox worker, WebAssembly and license from
+`emulators` into the ignored `public/doom/runtime/` directory. Only launching DOOM loads
+the emulator and game. The [shareware notes](public/doom/README.txt) describe the source
+files and how to rebuild the tracked game bundle and shortcut from the original ZIP.
 
 | Command | Purpose |
 |---|---|

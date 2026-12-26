@@ -195,6 +195,9 @@ importers:
       '@react95/icons':
         specifier: 2.16.0
         version: 2.16.0
+      emulators:
+        specifier: 8.5.3
+        version: 8.5.3
       gray-matter:
         specifier: 4.0.3
         version: 4.0.3
@@ -1273,6 +1276,9 @@ packages:
 
   emoji-regex@9.2.2:
     resolution: {integrity: sha512-L18DaJsXSUk2+42pv8mLs5jJT2hqFkFE4j21wOmgbUqsZ2hL72NsUU785g9RXgo3s0ZNgVl42TiHp3ZtOv/Vyg==}
+
+  emulators@8.5.3:
+    resolution: {integrity: sha512-vaC1q+J6nYD9LIo357fUj6hmNrC6jqzPLFu8M1F8YH46qUZcXxU2KXQO7XdQJ0dQSWi2GHHeZnIMV4NB7IkpuA==}
 
   enhanced-resolve@5.27.0:
     resolution: {integrity: sha512-Do6BB2xzlcc/odFg+XEYyneAx4T/WfywO71yw9ePS2tVfRsf7JVR4mUeELadIeHzixkzbG5DpluiEFPi2WGfYQ==}
@@ -3366,6 +3372,8 @@ snapshots:
   electron-to-chromium@1.5.495: {}
 
   emoji-regex@9.2.2: {}
+
+  emulators@8.5.3: {}
 
   enhanced-resolve@5.27.0:
     dependencies:
