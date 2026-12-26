@@ -102,6 +102,49 @@ test("WASD moves while firing, running or strafing and still types save names", 
   assert.equal(keyboardCodes({ code: "Tab", shiftKey: true }), undefined);
 });
 
+test("backing up steers toward A or D regardless of press and release order", () => {
+  for (const [letter, turn, reverse] of [
+    ["KeyA", 263, 262],
+    ["KeyD", 262, 263],
+  ]) {
+    const held = new Set();
+    const input = gameInput((key, down) => (down ? held.add(key) : held.delete(key)));
+    const press = (code) => input.set(code, keyboardCodes({ code }));
+    press("KeyS");
+    press(letter);
+    assert.deepEqual(held, new Set([264, 83, reverse, dosKey(letter)]));
+    input.set("KeyS", []);
+    assert.deepEqual(held, new Set([turn, dosKey(letter)]));
+    press("KeyW");
+    assert(held.has(turn));
+    input.set("KeyW", []);
+    press("KeyS");
+    assert.deepEqual(held, new Set([264, 83, reverse, dosKey(letter)]));
+    input.set(letter, []);
+    assert.deepEqual(held, new Set([264, 83]));
+    input.release();
+    assert.equal(held.size, 0);
+  }
+});
+
+test("reverse steering preserves fire, strafe and independent arrow and touch inputs", () => {
+  const held = new Set();
+  const input = gameInput((key, down) => (down ? held.add(key) : held.delete(key)));
+  for (const code of ["ControlLeft", "KeyA", "KeyS"]) {
+    input.set(code, keyboardCodes({ code, ctrlKey: true }));
+  }
+  assert.deepEqual(held, new Set([341, 264, 262]));
+  input.set("AltLeft", ["AltLeft"]);
+  assert.deepEqual(held, new Set([341, 264, 342, 263]));
+  input.set("AltLeft", []);
+  input.set("ArrowLeft", ["ArrowLeft"]);
+  input.set(1, ["ArrowRight"]);
+  input.set("KeyA", []);
+  assert.deepEqual(held, new Set([341, 264, 263, 262]));
+  input.set(1, []);
+  assert.deepEqual(held, new Set([341, 264, 263]));
+});
+
 test("fire and movement aliases stay held until the last physical source releases", () => {
   const events = [];
   const input = gameInput((key, down) => events.push([key, down]));

@@ -13,8 +13,9 @@ Lucas Machado’s personal website at [www.machadolucas.me](https://www.machadol
 - **DOOM** launches the original DOS shareware episode from the Doomguy shortcut, Start →
   Programs → Accessories → Games, or [`/?app=doom`](https://www.machadolucas.me/?app=doom).
   Press Esc for the menu. Use W/S to move forward/back and A/D to turn, or use the
-  arrow keys. Press K or Ctrl to fire and Space to open doors. WASD and K let you
-  play without triggering the Mac desktop shortcuts for Ctrl + arrow keys.
+  arrow keys. S+A backs left and S+D backs right. Press K or Ctrl to fire and
+  Space to open doors. On a Mac, WASD and K avoid the Ctrl + arrow shortcuts
+  for switching desktops.
   Touch controls include a **Keys** panel for weapons, save names and confirmations.
   F2 and F3 save and load in the current browser. Clearing site data removes those saves.
 - **Recycle Bin** (`/?app=recycle-bin`) holds discarded engineering ideas. Select a file to

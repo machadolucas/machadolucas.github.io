@@ -150,6 +150,8 @@ function DoomPlayer({ active, retry }: { active: boolean; retry: () => void }) {
             <dd>Move forward / back</dd>
             <dt>A / D or ← / →</dt>
             <dd>Turn left / right</dd>
+            <dt>S + A / S + D</dt>
+            <dd>Back left / right</dd>
             <dt>K or Ctrl</dt>
             <dd>Fire</dd>
             <dt>Space</dt>

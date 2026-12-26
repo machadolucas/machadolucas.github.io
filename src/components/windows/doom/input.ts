@@ -60,7 +60,24 @@ export function gameInput(send: (key: number, down: boolean) => void) {
   const sources = new Map<string | number, string[]>();
   let held = new Set<number>();
   function update() {
-    const next = new Set([...sources.values()].flat().map(dosKey));
+    // While backing up, turning right moves the player toward their left.
+    // Recompute on every change so holding A/D across S or Alt works too.
+    const reverseSteering =
+      sources.has("KeyS") &&
+      !sources.has("KeyW") &&
+      !sources.has("ArrowUp") &&
+      !sources.has("AltLeft") &&
+      !sources.has("AltRight");
+    const next = new Set<number>();
+    for (const [source, codes] of sources) {
+      for (const code of codes) {
+        if (reverseSteering && source === "KeyA" && code === "ArrowLeft")
+          next.add(keys.ArrowRight);
+        else if (reverseSteering && source === "KeyD" && code === "ArrowRight")
+          next.add(keys.ArrowLeft);
+        else next.add(dosKey(code));
+      }
+    }
     for (const key of held) if (!next.has(key)) send(key, false);
     for (const key of next) if (!held.has(key)) send(key, true);
     held = next;
